@@ -22,7 +22,7 @@ export function useProductData(
     disabledError: string | null = null,
 ): UseProductDataResult {
     const [product, setProduct] = useState<Product | null>(null);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {

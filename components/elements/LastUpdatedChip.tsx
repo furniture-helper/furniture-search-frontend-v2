@@ -11,7 +11,7 @@ export default function LastUpdatedChip(props: Props) {
     const {metadata, isLoading} = useProductMetadata(props.product.url);
 
     if (isLoading || !metadata?.last_inferred_at) {
-        return null;
+        return <div aria-hidden="true" className="flex-1"/>;
     }
 
     return (
