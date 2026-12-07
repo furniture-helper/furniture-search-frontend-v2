@@ -16,9 +16,10 @@ export default function ProductPageContent({product, isLoading, error}: UseProdu
                     <span>Loading...</span>
                 ) : product ? (
                     <div className="flex flex-col gap-5">
-                        <ProductView product={product}/>
-                        <PriceHistoryView product={product}/>
-                        <SimilarProducts product={product}/>
+                        <ProductView product={product}>
+                            <PriceHistoryView product={product}/>
+                            <SimilarProducts product={product}/>
+                        </ProductView>
                     </div>
                 ) : (
                     <span>Product not found</span>

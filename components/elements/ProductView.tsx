@@ -1,7 +1,8 @@
 "use client"
 
 import Image from "next/image"
-import {useState} from "react"
+import {useEffect, useState} from "react"
+import type {ReactNode} from "react";
 import {Product} from "@/types/ProductTypes";
 import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
 import {getBrandLogo} from "@/utils/logo-utils";
@@ -13,11 +14,20 @@ import LastUpdatedChip from "@/components/elements/LastUpdatedChip";
 
 export type Props = {
     product: Product;
+    children?: ReactNode;
 }
 
 export default function ProductView(props: Props) {
     const [copyError, setCopyError] = useState<string | null>(null);
     const [isCopied, setIsCopied] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const updateScrollState = () => setIsScrolled(window.scrollY > 24);
+        updateScrollState();
+        window.addEventListener("scroll", updateScrollState, {passive: true});
+        return () => window.removeEventListener("scroll", updateScrollState);
+    }, []);
 
     const copyProductUrl = async () => {
         try {
@@ -35,18 +45,29 @@ export default function ProductView(props: Props) {
     };
 
     return (
-        <div className="flex flex-col gap-2 border-foreground/10 p-2 items-center mt-5">
-            <Image src={props.product.imageUrl}
-                   alt={props.product.title}
-                   width={200}
-                   height={200}
-                   className="h-[200px] w-[200px] object-cover"
-            />
-            <div className="flex flex-col gap-0 w-full mt-2">
-                <span className="font-serif text-2xl text-center">{props.product.title}</span>
+        <div className="flex flex-col gap-5">
+            <div className={`sticky top-0 z-20 flex flex-col items-center border-b border-foreground/10 bg-background px-2 transition-all duration-200 ${
+                isScrolled ? "gap-1 py-1 shadow-md" : "gap-2 py-3"
+            }`}>
+                <Image src={props.product.imageUrl}
+                       alt={props.product.title}
+                       width={200}
+                       height={200}
+                       className={`object-cover transition-all duration-200 ${
+                           isScrolled ? "h-16 w-16" : "h-[200px] w-[200px]"
+                       }`}
+                />
+                <span className={`w-full text-center font-serif transition-all duration-200 ${
+                    isScrolled ? "text-sm" : "text-2xl"
+                }`}>{props.product.title}</span>
+                <span className={`font-bold leading-relaxed transition-all duration-200 ${
+                    isScrolled ? "text-lg" : "text-3xl"
+                }`}>
+                    LKR {formatPriceWithCommas(props.product.price)}
+                </span>
             </div>
 
-            <div className="flex flex-col w-full mt-5 p-5 bg-foreground-accent gap-5">
+            <div className="flex flex-col w-full p-5 bg-foreground-accent gap-5">
                 <div className="flex flex-row justify-between items-center">
                     <div className="flex flex-row gap-2 w-full items-center">
                         <Image src={getBrandLogo(getDomainFromUrl(props.product.url))}
@@ -59,9 +80,6 @@ export default function ProductView(props: Props) {
 
                     <StockChip availability={props.product.availability}/>
                 </div>
-
-                <span
-                    className="font-bold text-3xl leading-relaxed">LKR {formatPriceWithCommas(props.product.price)}</span>
 
                 <a href={`${props.product.url}`} target="_blank" rel="noopener noreferrer">
                     <Button variant="default"
@@ -85,6 +103,7 @@ export default function ProductView(props: Props) {
                 </div>
 
             </div>
+            {props.children}
         </div>
     )
 }
