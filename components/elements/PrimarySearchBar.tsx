@@ -33,10 +33,10 @@ export default function PrimarySearchBar(props: Props) {
             className="w-full"
         >
             <InputGroup
-                className="bg-foreground-accent focus-within:bg-white rounded-none py-7 px-2 border focus:outline-none focus:shadow-none focus-visible:ring-0 has-[[data-slot=input-group-control]:focus-visible]:ring-0 has-[[data-slot=input-group-control]:focus-visible]:border-foreground/20">
+                className="bg-foreground-accent has-[[data-slot=input-group-control]:focus]:bg-background has-[[data-slot=input-group-control]:focus]:border-accent rounded-none py-7 px-2 border focus:outline-none focus:shadow-none focus-visible:ring-0 has-[[data-slot=input-group-control]:focus-visible]:ring-0">
 
                 <InputGroupInput
-                    className="focus:outline-none focus:shadow-none focus-visible:ring-0 focus-visible:border-transparent"
+                    className="focus:bg-transparent focus:outline-none focus:shadow-none focus-visible:ring-0 focus-visible:border-transparent"
                     placeholder="Product name or URL"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
