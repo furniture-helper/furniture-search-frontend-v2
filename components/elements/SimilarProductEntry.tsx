@@ -6,19 +6,32 @@ import {getDomainFromUrl} from "@/utils/url-utils";
 import {formatPriceWithCommas} from "@/utils/price-utils";
 import StockDot from "@/components/elements/StockDot";
 import Image from "next/image";
+import {useMarkMatching} from "@/hooks/useMarkMatching";
+import {ThumbsDownButton, ThumbsUpButton} from "@/components/ui/matching-feedback-buttons";
+import {LoaderCircleIcon} from "lucide-react";
 
 export type Props = {
     product: Product;
     confidence: number;
+    sourceUrl: string;
 }
 
 export default function SimilarProductsEntry(props: Props) {
     const fallbackImage = "/assets/no_image_available.jpg";
     const [imageSrc, setImageSrc] = useState(props.product.imageUrl);
+    const {markMatching, isLoading, error} = useMarkMatching();
+
+    const submitMark = (isMatching: boolean) => {
+        void markMatching({
+            url1: props.sourceUrl,
+            url2: props.product.url,
+            isMatching,
+        });
+    };
 
     return (
-        <a href={props.product.url}>
-            <div className="flex flex-row gap-2 p-2 border-b-1 border-foreground/10">
+        <div className="flex flex-row gap-2 border-b-1 border-foreground/10 p-2">
+            <a href={props.product.url} aria-label={props.product.title} className="shrink-0">
                 <Image src={imageSrc}
                        alt={props.product.title}
                        width={50}
@@ -30,27 +43,43 @@ export default function SimilarProductsEntry(props: Props) {
                            }
                        }}
                 />
-
-                <div className="flex flex-col w-full">
+            </a>
+            <div className="flex min-w-0 flex-1 flex-col gap-3">
+                <a href={props.product.url} className="flex flex-col">
                     <div className="flex flex-row w-full justify-between">
                         <span className="font-bold text-sm">{props.product.title}</span>
                         <StockDot availability={props.product.availability}/>
                     </div>
-                    <div className="flex flex-row gap-2 justify-between">
-                        <div className="flex flex-col gap-2">
-                        <span
-                            className="font-light text-sm text-foreground/50">{getDomainFromUrl(props.product.url)}</span>
-                            <span
-                                className="font-bold text-sm text-foreground/50">LKR {formatPriceWithCommas(props.product.price)}</span>
-                        </div>
+                    <span className="font-light text-sm text-foreground/50">
+                        {getDomainFromUrl(props.product.url)}
+                    </span>
+                </a>
+                <div className="flex flex-row items-center justify-between gap-2">
+                    <a href={props.product.url} className="flex min-w-0 flex-col items-start">
+                        <span className="font-bold text-sm text-foreground/50">
+                            LKR {formatPriceWithCommas(props.product.price)}
+                        </span>
+                        <span className="text-xs text-foreground/40">
+                            Confidence: {props.confidence.toFixed(2)}
+                        </span>
+                    </a>
+                    <div className="flex h-9 shrink-0 items-center justify-center">
+                        {isLoading ? (
+                            <LoaderCircleIcon aria-label="Saving feedback" role="status" className="size-5 animate-spin text-foreground/60"/>
+                        ) : (
+                            <div className="flex gap-1">
+                                <ThumbsUpButton onClick={() => submitMark(true)}/>
+                                <ThumbsDownButton onClick={() => submitMark(false)}/>
+                            </div>
+                        )}
                     </div>
-
-                    <div className="flex flex-row text-xs text-foreground/40">
-                        <span>Confidence: {props.confidence.toFixed(2)}</span>
-                    </div>
-
                 </div>
+                {error && (
+                    <div className="flex justify-end">
+                        <span role="alert" className="text-xs text-red-500">{error}</span>
+                    </div>
+                )}
             </div>
-        </a>
+        </div>
     )
 }

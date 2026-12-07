@@ -23,7 +23,8 @@ export default function SimilarProducts(props: Props) {
                 <div className="flex flex-col gap-4">
                     {similarProducts.map((entry, index) => (
                         <SimilarProductsEntry key={index} product={entry.product}
-                                              confidence={entry.cosine_similarity_finetuned_768}/>
+                                              confidence={entry.cosine_similarity_finetuned_768}
+                                              sourceUrl={props.product.url}/>
                     ))}
                 </div>
             ) : (
