@@ -1,3 +1,5 @@
+import {sanitizeTextForUrl} from "@/utils/text-utils";
+
 export function normalizeUrl(url: string): string {
     const trimmedUrl = url.trim();
 
@@ -18,6 +20,10 @@ export function normalizeUrl(url: string): string {
     }
 
     return "";
+}
+
+export function getProductPagePath(title: string, productUrl: string): string {
+    return `/product/${sanitizeTextForUrl(title)}?url=${encodeURIComponent(productUrl)}`;
 }
 
 export function getDomainFromUrl(url: string): string {

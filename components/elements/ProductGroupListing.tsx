@@ -3,8 +3,7 @@ import {formatPriceWithCommas} from "@/utils/price-utils";
 import {Button} from "@/components/ui/button";
 import {ArrowRightIcon} from "lucide-react";
 import {ProductGroup} from "@/types/ProductTypes";
-import {getDomainFromUrl} from "@/utils/url-utils";
-import {sanitizeTextForUrl} from "@/utils/text-utils";
+import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
 
 export type Props = {
     products: ProductGroup;
@@ -44,7 +43,7 @@ export default function ProductGroupListing(props: Props) {
                             className="font-bold text-md tracking-[0.05em] leading-relaxed">LKR {formatPriceWithCommas(bestPriceProduct.price)}</span>
                     </div>
 
-                    <a href={`/product/${sanitizeTextForUrl(bestPriceProduct.title)}?url=${encodeURIComponent(bestPriceProduct.url)}`}>
+                    <a href={getProductPagePath(bestPriceProduct.title, bestPriceProduct.url)}>
                         <Button variant="default"
                                 className="rounded-none bg-accent cursor-pointer hover:bg-accent/80 py-5">
                             <span className="font-bold text-xs">See details</span>

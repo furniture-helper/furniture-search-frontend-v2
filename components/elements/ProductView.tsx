@@ -1,11 +1,14 @@
+"use client"
+
 import Image from "next/image"
+import {useState} from "react"
 import {Product} from "@/types/ProductTypes";
-import {getDomainFromUrl} from "@/utils/url-utils";
+import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
 import {getBrandLogo} from "@/utils/logo-utils";
 import StockChip from "@/components/elements/StockChip";
 import {formatPriceWithCommas} from "@/utils/price-utils";
 import {Button} from "@/components/ui/button";
-import {ExternalLinkIcon} from "lucide-react";
+import {CheckIcon, CopyIcon, ExternalLinkIcon} from "lucide-react";
 import LastUpdatedChip from "@/components/elements/LastUpdatedChip";
 
 export type Props = {
@@ -13,6 +16,23 @@ export type Props = {
 }
 
 export default function ProductView(props: Props) {
+    const [copyError, setCopyError] = useState<string | null>(null);
+    const [isCopied, setIsCopied] = useState(false);
+
+    const copyProductUrl = async () => {
+        try {
+            const productPageUrl = new URL(
+                getProductPagePath(props.product.title, props.product.url),
+                window.location.origin,
+            );
+            await navigator.clipboard.writeText(productPageUrl.href);
+            setIsCopied(true);
+            setCopyError(null);
+        } catch {
+            setIsCopied(false);
+            setCopyError("Unable to copy URL");
+        }
+    };
 
     return (
         <div className="flex flex-col gap-2 border-foreground/10 p-2 items-center mt-5">
@@ -51,7 +71,18 @@ export default function ProductView(props: Props) {
                     </Button>
                 </a>
 
-                <LastUpdatedChip product={props.product}/>
+                <div className="flex flex-row justify-between items-center">
+                    <LastUpdatedChip product={props.product}/>
+
+                    <div className="flex flex-col items-end gap-1">
+                        <Button type="button" variant="outline" onClick={copyProductUrl}
+                                className="rounded-none cursor-pointer py-5 w-full flex flex-row justify-center gap-2 items-center bg-foreground-accent hover:bg-foreground/10">
+                            {isCopied ? <CheckIcon/> : <CopyIcon/>}
+                            {isCopied ? "Copied" : ""}
+                        </Button>
+                        {copyError && <span role="status" className="text-sm text-red-500">{copyError}</span>}
+                    </div>
+                </div>
 
             </div>
         </div>
