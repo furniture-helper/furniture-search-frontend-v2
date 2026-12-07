@@ -1,5 +1,9 @@
 import {useState} from "react";
 
+export type MarkMatchingResult =
+    | {success: true}
+    | {success: false; error: string};
+
 export type MatchingMark = {
     url1: string;
     url2: string;
@@ -8,11 +12,9 @@ export type MatchingMark = {
 
 export function useMarkMatching() {
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null);
 
-    const markMatching = async (mark: MatchingMark) => {
+    const markMatching = async (mark: MatchingMark): Promise<MarkMatchingResult> => {
         setIsLoading(true);
-        setError(null);
 
         try {
             const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -31,15 +33,17 @@ export function useMarkMatching() {
             if (!response.ok) {
                 const message = `Error marking products: ${response.statusText || response.status}`;
                 console.log(message);
-                setError(message);
+                return {success: false, error: message};
             }
+
+            return {success: true};
         } catch (err) {
             console.log(err);
-            setError(err instanceof Error ? err.message : "Failed to mark products");
+            return {success: false, error: err instanceof Error ? err.message : "Failed to mark products"};
         } finally {
             setIsLoading(false);
         }
     };
 
-    return {markMatching, isLoading, error};
+    return {markMatching, isLoading};
 }

@@ -9,6 +9,7 @@ import Image from "next/image";
 import {useMarkMatching} from "@/hooks/useMarkMatching";
 import {ThumbsDownButton, ThumbsUpButton} from "@/components/ui/matching-feedback-buttons";
 import {LoaderCircleIcon} from "lucide-react";
+import {useToast} from "@/components/ui/toast";
 
 export type Props = {
     product: Product;
@@ -19,14 +20,20 @@ export type Props = {
 export default function SimilarProductsEntry(props: Props) {
     const fallbackImage = "/assets/no_image_available.jpg";
     const [imageSrc, setImageSrc] = useState(props.product.imageUrl);
-    const {markMatching, isLoading, error} = useMarkMatching();
+    const {markMatching, isLoading} = useMarkMatching();
+    const {showToast} = useToast();
 
-    const submitMark = (isMatching: boolean) => {
-        void markMatching({
+    const submitMark = async (isMatching: boolean) => {
+        const result = await markMatching({
             url1: props.sourceUrl,
             url2: props.product.url,
             isMatching,
         });
+        if (result.success) {
+            showToast(isMatching ? "Marked products as similar" : "Marked products as not similar");
+        } else {
+            showToast(result.error, "error");
+        }
     };
 
     return (
@@ -74,11 +81,6 @@ export default function SimilarProductsEntry(props: Props) {
                         )}
                     </div>
                 </div>
-                {error && (
-                    <div className="flex justify-end">
-                        <span role="alert" className="text-xs text-red-500">{error}</span>
-                    </div>
-                )}
             </div>
         </div>
     )
