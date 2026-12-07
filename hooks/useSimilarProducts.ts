@@ -171,7 +171,7 @@ export function useSimilarProducts(
 
                 const data: unknown = await res.json();
                 if (!isSimilarProductsResponse(data)) {
-                    throw new Error("Unexpected similar products response format");
+                    throw new Error("No similar products found.");
                 }
 
                 if (!isActive) {

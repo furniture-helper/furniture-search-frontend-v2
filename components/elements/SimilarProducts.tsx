@@ -7,7 +7,7 @@ export type Props = {
 }
 
 export default function SimilarProducts(props: Props) {
-    const {similarProducts, isLoading, error} = useSimilarProducts(props.product.url, 0.3, 0.7);
+    const {similarProducts, isLoading, error} = useSimilarProducts(props.product.url, 0.3, 0.3);
     const uniqueRetailers = Array.from(new Set(similarProducts.map(p => new URL(p.product.url).hostname)));
 
     return (
