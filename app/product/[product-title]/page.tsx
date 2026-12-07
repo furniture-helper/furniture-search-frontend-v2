@@ -4,6 +4,7 @@ import {useProduct} from "@/hooks/useProduct";
 import {useSearchParams} from "next/navigation";
 import ProductPageContent from "@/components/elements/ProductPageContent";
 import {Suspense} from "react";
+import Spinner from "@/components/ui/spinner";
 
 function ProductContent() {
     const params = useSearchParams();
@@ -14,7 +15,7 @@ function ProductContent() {
 
 export default function Product() {
     return (
-        <Suspense fallback={<span>Loading...</span>}>
+        <Suspense fallback={<Spinner label="Loading product" className="min-h-screen"/>}>
             <ProductContent/>
         </Suspense>
     );

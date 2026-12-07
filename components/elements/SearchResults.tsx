@@ -3,6 +3,7 @@
 import {useSearchResults} from "@/hooks/useSearchResults";
 import PrimarySearchBar from "@/components/elements/PrimarySearchBar";
 import ProductGroupListing from "@/components/elements/ProductGroupListing";
+import Spinner from "@/components/ui/spinner";
 
 export type Props = {
     searchQuery: string
@@ -19,7 +20,7 @@ export default function SearchResults({searchQuery}: Props) {
             {error ? (
                 <span className="text-red-500">{error}</span>
             ) : isLoading ? (
-                <span>Loading...</span>
+                <Spinner label="Loading search results" className="min-h-[60vh]"/>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {searchResults.map((productGroup, index) => (

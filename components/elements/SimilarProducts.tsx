@@ -1,6 +1,7 @@
 import {Product} from "@/types/ProductTypes";
 import {useSimilarProducts} from "@/hooks/useSimilarProducts";
 import SimilarProductsEntry from "@/components/elements/SimilarProductEntry";
+import Spinner from "@/components/ui/spinner";
 
 export type Props = {
     product: Product;
@@ -18,7 +19,7 @@ export default function SimilarProducts(props: Props) {
             {error ? (
                 <span className="text-sm text-red-500">{error}</span>
             ) : isLoading ? (
-                <span className="text-sm text-foreground/50">Loading comparisons...</span>
+                <Spinner label="Loading comparisons"/>
             ) : similarProducts.length ? (
                 <div className="flex flex-col gap-4">
                     {similarProducts.map((entry, index) => (

@@ -8,8 +8,8 @@ import StockDot from "@/components/elements/StockDot";
 import Image from "next/image";
 import {useMarkMatching} from "@/hooks/useMarkMatching";
 import {ThumbsDownButton, ThumbsUpButton} from "@/components/ui/matching-feedback-buttons";
-import {LoaderCircleIcon} from "lucide-react";
 import {useToast} from "@/components/ui/toast";
+import Spinner from "@/components/ui/spinner";
 
 export type Props = {
     product: Product;
@@ -72,7 +72,7 @@ export default function SimilarProductsEntry(props: Props) {
                     </a>
                     <div className="flex h-9 shrink-0 items-center justify-center">
                         {isLoading ? (
-                            <LoaderCircleIcon aria-label="Saving feedback" role="status" className="size-5 animate-spin text-foreground/60"/>
+                            <Spinner label="Saving feedback" className="min-h-0 w-5"/>
                         ) : (
                             <div className="flex gap-1">
                                 <ThumbsUpButton onClick={() => submitMark(true)}/>

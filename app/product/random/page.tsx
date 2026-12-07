@@ -3,6 +3,7 @@
 import ProductPageContent from "@/components/elements/ProductPageContent";
 import {Suspense} from "react";
 import {useRandomProduct} from "@/hooks/useRandomProduct";
+import Spinner from "@/components/ui/spinner";
 
 function ProductContent() {
     return <ProductPageContent {...useRandomProduct()}/>;
@@ -10,7 +11,7 @@ function ProductContent() {
 
 export default function Product() {
     return (
-        <Suspense fallback={<span>Loading...</span>}>
+        <Suspense fallback={<Spinner label="Loading product" className="min-h-screen"/>}>
             <ProductContent/>
         </Suspense>
     );

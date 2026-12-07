@@ -2,6 +2,7 @@ import {Product} from "@/types/ProductTypes";
 import {usePriceHistory} from "@/hooks/usePriceHistory";
 import PriceHistoryChart from "@/components/elements/PriceHistoryChart";
 import PriceSummary from "@/components/elements/PriceSummary";
+import Spinner from "@/components/ui/spinner";
 
 export type Props = {
     product: Product;
@@ -18,7 +19,7 @@ export default function PriceHistoryView(props: Props) {
             {error ? (
                 <span className="text-sm text-red-500">{error}</span>
             ) : isLoading ? (
-                <span className="text-sm text-foreground/50">Loading price history...</span>
+                <Spinner label="Loading price history"/>
             ) : priceHistory.length ? (
                 <div className="flex flex-col gap-1">
                     <PriceSummary priceHistory={priceHistory}/>
