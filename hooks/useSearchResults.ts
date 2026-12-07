@@ -31,7 +31,7 @@ export function useSearchResults(searchQuery: string): UseSearchResultsResult {
         [searchQuery]
     );
     const [searchResults, setSearchResults] = useState<ProductGroup[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {

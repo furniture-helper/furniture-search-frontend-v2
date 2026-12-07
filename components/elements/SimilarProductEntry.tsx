@@ -2,7 +2,7 @@
 
 import {useState} from "react";
 import {Product} from "@/types/ProductTypes";
-import {getDomainFromUrl} from "@/utils/url-utils";
+import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
 import {formatPriceWithCommas} from "@/utils/price-utils";
 import StockDot from "@/components/elements/StockDot";
 import Image from "next/image";
@@ -19,6 +19,7 @@ export type Props = {
 
 export default function SimilarProductsEntry(props: Props) {
     const fallbackImage = "/assets/no_image_available.jpg";
+    const productPagePath = getProductPagePath(props.product.title, props.product.url);
     const [imageSrc, setImageSrc] = useState(props.product.imageUrl);
     const {markMatching, isLoading} = useMarkMatching();
     const {showToast} = useToast();
@@ -38,7 +39,7 @@ export default function SimilarProductsEntry(props: Props) {
 
     return (
         <div className="flex flex-row gap-2 border-b-1 border-foreground/10 p-2">
-            <a href={props.product.url} aria-label={props.product.title} className="shrink-0">
+            <a href={productPagePath} aria-label={props.product.title} className="shrink-0">
                 <Image src={imageSrc}
                        alt={props.product.title}
                        width={50}
@@ -52,7 +53,7 @@ export default function SimilarProductsEntry(props: Props) {
                 />
             </a>
             <div className="flex min-w-0 flex-1 flex-col gap-3">
-                <a href={props.product.url} className="flex flex-col">
+                <a href={productPagePath} className="flex flex-col">
                     <div className="flex flex-row w-full justify-between">
                         <span className="font-bold text-sm">{props.product.title}</span>
                         <StockDot availability={props.product.availability}/>
@@ -62,7 +63,7 @@ export default function SimilarProductsEntry(props: Props) {
                     </span>
                 </a>
                 <div className="flex flex-row items-center justify-between gap-2">
-                    <a href={props.product.url} className="flex min-w-0 flex-col items-start">
+                    <a href={productPagePath} className="flex min-w-0 flex-col items-start">
                         <span className="font-bold text-sm text-foreground/50">
                             LKR {formatPriceWithCommas(props.product.price)}
                         </span>
