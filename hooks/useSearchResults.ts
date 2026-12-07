@@ -74,7 +74,7 @@ export function useSearchResults(searchQuery: string): UseSearchResultsResult {
                             };
                         });
                         return filterAnomalies(products);
-                    })
+                    }).filter((products) => products.length > 0)
                 );
             } catch (err) {
                 if (!isActive) {

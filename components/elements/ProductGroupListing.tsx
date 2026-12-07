@@ -10,6 +10,10 @@ export type Props = {
 }
 
 export default function ProductGroupListing(props: Props) {
+    if (props.products.length === 0) {
+        return null;
+    }
+
     const bestPriceProduct = props.products.reduce((prev, current) => {
         const prevPrice = prev.price;
         const currentPrice = current.price;

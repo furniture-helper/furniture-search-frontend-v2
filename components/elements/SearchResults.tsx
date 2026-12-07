@@ -22,11 +22,17 @@ export default function SearchResults({searchQuery}: Props) {
             ) : isLoading ? (
                 <Spinner label="Loading search results" className="min-h-[60vh]"/>
             ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {searchResults.map((productGroup, index) => (
-                        <ProductGroupListing key={index} products={productGroup}/>
-                    ))}
-                </div>
+                searchResults.length === 0 ? (
+                    <div className="flex min-h-[60vh] w-full items-center justify-center">
+                        <span className="text-center">No products found.</span>
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                        {searchResults.map((productGroup, index) => (
+                            <ProductGroupListing key={index} products={productGroup}/>
+                        ))}
+                    </div>
+                )
             )}
         </div>
     )
