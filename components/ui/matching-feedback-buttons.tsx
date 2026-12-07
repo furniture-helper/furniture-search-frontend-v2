@@ -16,7 +16,7 @@ export function ThumbsUpButton({disabled, onClick}: FeedbackButtonProps) {
             title="Products are similar"
             disabled={disabled}
             onClick={onClick}
-            className="text-foreground/60 hover:text-foreground"
+            className="text-foreground/60 hover:text-foreground cursor-pointer"
         >
             <ThumbsUpIcon/>
         </Button>
@@ -33,7 +33,7 @@ export function ThumbsDownButton({disabled, onClick}: FeedbackButtonProps) {
             title="Products are not similar"
             disabled={disabled}
             onClick={onClick}
-            className="text-foreground/60 hover:text-foreground"
+            className="text-foreground/60 hover:text-foreground cursor-pointer"
         >
             <ThumbsDownIcon/>
         </Button>
