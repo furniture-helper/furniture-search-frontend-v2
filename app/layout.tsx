@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "Where can I buy this?",
+    title: "wherecanibuythis.lk",
     description: "Price history tracking and cross-site product matching for Sri Lankan retailers",
 };
 
