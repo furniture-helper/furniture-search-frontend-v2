@@ -49,7 +49,7 @@ export function ToastProvider({children}: {children: React.ReactNode}) {
                     <div
                         key={toast.id}
                         role={toast.variant === "error" ? "alert" : "status"}
-                        className={`max-w-sm rounded-md border border-border border-l-4 bg-card px-4 py-3 text-sm text-card-foreground shadow-xl ring-1 ring-foreground/5 ${
+                        className={`max-w-sm rounded-none border border-border border-l-4 bg-card px-4 py-3 text-sm text-card-foreground shadow-xl ring-1 ring-foreground/5 ${
                             toast.variant === "error" ? "border-l-destructive" : "border-l-accent"
                         } ${
                             toast.isExiting
