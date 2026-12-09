@@ -2,6 +2,7 @@
 
 import type {UseCatalogMetadataResult} from "@/hooks/useCatalogMetadata";
 import Spinner from "@/components/ui/spinner";
+import Link from "next/link";
 
 export default function TrackedCatalogSummary({metadata, isLoading, error}: UseCatalogMetadataResult) {
 
@@ -29,8 +30,10 @@ export default function TrackedCatalogSummary({metadata, isLoading, error}: UseC
     return (
         <p className="text-sm text-foreground/50" aria-live="polite">
             Tracking <span className="font-semibold text-accent">{formatCount(metadata.product_count)}</span>{" "}
-            {productLabel} across <span className="font-semibold text-accent">{formatCount(siteCount)}</span>{" "}
-            {siteLabel}
+            {productLabel} across{" "}
+            <Link href="/tracked-sites" className="font-semibold text-accent hover:underline">
+                {formatCount(siteCount)} {siteLabel}
+            </Link>
         </p>
     );
 }
