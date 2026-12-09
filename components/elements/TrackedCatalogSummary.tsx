@@ -1,11 +1,12 @@
 "use client";
 
 import type {UseCatalogMetadataResult} from "@/hooks/useCatalogMetadata";
+import Spinner from "@/components/ui/spinner";
 
 export default function TrackedCatalogSummary({metadata, isLoading, error}: UseCatalogMetadataResult) {
 
     if (isLoading) {
-        return <p role="status" className="text-sm text-foreground/50">Loading catalog statistics...</p>;
+        return <Spinner label="Loading catalog statistics" />;
     }
 
     if (error) {

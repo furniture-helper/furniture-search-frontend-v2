@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import {useMemo, useState, useSyncExternalStore} from "react";
+import {useMemo, useSyncExternalStore} from "react";
+import TrackedSiteLogo from "@/components/elements/TrackedSiteLogo";
 
 type TrackedSitesCarouselProps = {
     domains: string[];
@@ -10,17 +10,6 @@ type TrackedSitesCarouselProps = {
 const subscribe = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
-
-function getLogoPath(domain: string): string {
-    try {
-        const url = new URL(domain.includes("://") ? domain : `https://${domain}`);
-        const hostname = url.hostname.replace(/^www\./i, "").toLowerCase();
-        return `/assets/logos/${hostname}.png`;
-    } catch {
-        const hostname = domain.split(/[/?#]/, 1)[0].replace(/^www\./i, "").toLowerCase();
-        return `/assets/logos/${hostname}.png`;
-    }
-}
 
 function shuffle<T>(items: T[]): T[] {
     const shuffled = [...items];
@@ -31,25 +20,6 @@ function shuffle<T>(items: T[]): T[] {
     }
 
     return shuffled;
-}
-
-function SiteLogo({domain}: {domain: string}) {
-    const [hasError, setHasError] = useState(false);
-
-    if (hasError) {
-        return <span className="text-sm font-medium text-foreground/70">{domain}</span>;
-    }
-
-    return (
-        <Image
-            src={getLogoPath(domain)}
-            alt={`${domain} logo`}
-            width={160}
-            height={64}
-            className="h-16 w-40 rounded-md object-contain"
-            onError={() => setHasError(true)}
-        />
-    );
 }
 
 export default function TrackedSitesCarousel({domains}: TrackedSitesCarouselProps) {
@@ -83,7 +53,7 @@ export default function TrackedSitesCarousel({domains}: TrackedSitesCarouselProp
                                 key={`${domain}-${index}`}
                                 className="flex w-40 flex-col items-center justify-center gap-1"
                             >
-                                <SiteLogo domain={domain}/>
+                                <TrackedSiteLogo domain={domain}/>
                                 <span className="max-w-full truncate text-xs text-foreground/70">
                                     {domain}
                                 </span>
