@@ -110,6 +110,18 @@ body {
     font-family: var(--font-sans);
 }
 
+.site-logo-track {
+    width: max-content;
+    will-change: transform;
+    animation: site-logo-scroll 45s linear infinite;
+}
+
+@keyframes site-logo-scroll {
+    to {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
 /*---break---*/
 .dark {
     --background: oklch(0.145 0 0);
