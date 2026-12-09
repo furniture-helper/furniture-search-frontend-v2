@@ -22,7 +22,7 @@ export default function SearchResults({searchQuery}: Props) {
     return (
         <div className="flex flex-col gap-4 p-5">
 
-            <PrimarySearchBar searchQuery={decodeURIComponent(searchQuery).replaceAll("-", " ")}/>
+            <PrimarySearchBar searchQuery={searchQuery}/>
             <ProductFilters filters={filters}/>
 
             {error ? (

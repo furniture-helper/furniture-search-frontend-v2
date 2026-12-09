@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from "react";
+import {useEffect, useState} from "react";
 import {normalizeUrl} from "@/utils/url-utils";
 import {ProductGroup} from "@/types/ProductTypes";
 import {filterAnomalies} from "@/utils/product-utils";
@@ -26,10 +26,6 @@ function isProductSearchResponse(data: unknown): data is ProductSearchGroupRespo
 }
 
 export function useSearchResults(searchQuery: string): UseSearchResultsResult {
-    const searchQueryUnencoded = useMemo(
-        () => decodeURIComponent(searchQuery).replaceAll("-", " "),
-        [searchQuery]
-    );
     const [searchResults, setSearchResults] = useState<ProductGroup[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
@@ -43,7 +39,7 @@ export function useSearchResults(searchQuery: string): UseSearchResultsResult {
 
             try {
                 const res = await fetch(
-                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/products/search-grouped?query=${searchQueryUnencoded}`
+                    `${process.env.NEXT_PUBLIC_API_BASE_URL}/products/search-grouped?query=${encodeURIComponent(searchQuery)}`
                 );
 
                 if (!res.ok) {
@@ -95,7 +91,7 @@ export function useSearchResults(searchQuery: string): UseSearchResultsResult {
         return () => {
             isActive = false;
         };
-    }, [searchQueryUnencoded]);
+    }, [searchQuery]);
 
     return {
         searchResults,

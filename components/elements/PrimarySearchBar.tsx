@@ -16,12 +16,14 @@ export default function PrimarySearchBar(props: Props) {
     const router = useRouter()
 
     function handleSearch() {
-        const sanitizedQuery = sanitizeTextForUrl(searchQuery)
-        if (!sanitizedQuery) {
+        const query = searchQuery.trim()
+        if (!query) {
             return
         }
 
-        router.push(`/search/${encodeURIComponent(sanitizedQuery)}`)
+        const slug = sanitizeTextForUrl(query) || encodeURIComponent(query)
+        const searchParams = new URLSearchParams({q: query})
+        router.push(`/search/${slug}?${searchParams.toString()}`)
     }
 
     return (
