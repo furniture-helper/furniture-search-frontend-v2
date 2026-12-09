@@ -1,11 +1,12 @@
 "use client";
 
-import {createContext, useCallback, useContext, useRef, useState} from "react";
+import {createContext, useCallback, useContext, useEffect, useRef, useState} from "react";
 
 type Toast = {
     id: number;
     message: string;
     variant: "success" | "error";
+    isExiting: boolean;
 }
 
 type ToastContextValue = {
@@ -17,13 +18,27 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 export function ToastProvider({children}: {children: React.ReactNode}) {
     const [toasts, setToasts] = useState<Toast[]>([]);
     const nextId = useRef(0);
+    const timers = useRef(new Set<number>());
+
+    useEffect(() => () => {
+        timers.current.forEach(window.clearTimeout);
+    }, []);
 
     const showToast = useCallback((message: string, variant: Toast["variant"] = "success") => {
         const id = nextId.current++;
-        setToasts(current => [...current, {id, message, variant}]);
-        window.setTimeout(() => {
-            setToasts(current => current.filter(toast => toast.id !== id));
+        setToasts(current => [...current, {id, message, variant, isExiting: false}]);
+        const dismissTimer = window.setTimeout(() => {
+            setToasts(current => current.map(toast => (
+                toast.id === id ? {...toast, isExiting: true} : toast
+            )));
+            const removeTimer = window.setTimeout(() => {
+                setToasts(current => current.filter(toast => toast.id !== id));
+                timers.current.delete(removeTimer);
+            }, 300);
+            timers.current.add(removeTimer);
+            timers.current.delete(dismissTimer);
         }, 3000);
+        timers.current.add(dismissTimer);
     }, []);
 
     return (
@@ -34,8 +49,12 @@ export function ToastProvider({children}: {children: React.ReactNode}) {
                     <div
                         key={toast.id}
                         role={toast.variant === "error" ? "alert" : "status"}
-                        className={`rounded-md px-4 py-3 text-sm text-white shadow-lg ${
-                            toast.variant === "error" ? "bg-red-600" : "bg-green-700"
+                        className={`max-w-sm rounded-md border border-border border-l-4 bg-card px-4 py-3 text-sm text-card-foreground shadow-xl ring-1 ring-foreground/5 ${
+                            toast.variant === "error" ? "border-l-destructive" : "border-l-accent"
+                        } ${
+                            toast.isExiting
+                                ? "animate-out fade-out slide-out-to-right-4 duration-300"
+                                : "animate-in fade-in slide-in-from-right-4 duration-300"
                         }`}
                     >
                         {toast.message}

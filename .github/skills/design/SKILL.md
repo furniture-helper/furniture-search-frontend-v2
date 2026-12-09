@@ -33,6 +33,8 @@ neighboring components first, then implement the design in the repository rather
   disabled controls. Make state changes understandable without relying on color alone.
 - Prefer existing components in `components/ui/` and `components/elements/`; the UI uses Tailwind CSS 4, shadcn
   `base-nova` with Base UI, and Lucide icons. Add dependencies only when existing tools cannot meet the need.
+- Extract controls that may be used across layouts or features into `components/ui/` as reusable, prop-based primitives.
+  Keep route-specific composition in `components/elements/` or `app/`.
 - Use semantic headings, landmarks, labels, and buttons/links appropriate to the action. Ensure keyboard operation,
   visible focus, sufficient contrast, and accessible names for icon-only controls.
 - Keep motion subtle and functional; honor `prefers-reduced-motion` when adding animation. Do not make hover the only

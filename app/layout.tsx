@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {ToastProvider} from "@/components/ui/toast";
+import {FavouritesProvider} from "@/hooks/useFavourites";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -28,11 +29,13 @@ export default function RootLayout({children}: LayoutProps<"/">) {
         >
         <body className="min-h-screen flex flex-col bg-background font-sans">
         <ToastProvider>
+        <FavouritesProvider>
         <Header/>
         <main className="flex min-h-[calc(100vh-72px)] flex-col">
             {children}
         </main>
         <Footer/>
+        </FavouritesProvider>
         </ToastProvider>
         </body>
         </html>

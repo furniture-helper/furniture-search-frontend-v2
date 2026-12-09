@@ -11,6 +11,7 @@ import {formatPriceWithCommas} from "@/utils/price-utils";
 import {Button} from "@/components/ui/button";
 import {CheckIcon, CopyIcon, ExternalLinkIcon} from "lucide-react";
 import LastUpdatedChip from "@/components/elements/LastUpdatedChip";
+import FavouriteToggleButton from "@/components/ui/favourite-toggle-button";
 
 export type Props = {
     product: Product;
@@ -95,11 +96,15 @@ export default function ProductView(props: Props) {
                         <LastUpdatedChip product={props.product}/>
 
                         <div className="flex flex-col items-end gap-1">
-                            <Button type="button" variant="outline" onClick={copyProductUrl}
-                                    className="rounded-none cursor-pointer py-5 w-full flex flex-row justify-center gap-2 items-center bg-foreground-accent hover:bg-foreground/10">
-                                {isCopied ? <CheckIcon/> : <CopyIcon/>}
-                                {isCopied ? "Copied" : ""}
-                            </Button>
+                            <div className="flex flex-row gap-2">
+                                <FavouriteToggleButton productUrl={props.product.url}/>
+                                <Button type="button" variant="outline" onClick={copyProductUrl}
+                                        aria-label={isCopied ? "Product URL copied" : "Copy product URL"}
+                                        className="h-10 min-w-10 w-auto cursor-pointer flex flex-row justify-center gap-2 items-center rounded-none bg-foreground-accent px-3 py-0 hover:bg-foreground/10">
+                                    {isCopied ? <CheckIcon/> : <CopyIcon/>}
+                                    {isCopied ? "Copied" : ""}
+                                </Button>
+                            </div>
                             {copyError && <span role="status" className="text-sm text-red-500">{copyError}</span>}
                         </div>
                     </div>
