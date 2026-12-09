@@ -75,12 +75,12 @@ export default function FavouriteProductCard({url}: {url: string}) {
                     }}
                 />
 
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="mt-1 line-clamp-2 font-serif text-lg hover:underline">
+                <div className="flex min-w-0 flex-1 flex-col">
+                    <span className="line-clamp-2 font-serif text-lg hover:underline">
                         {product.title}
                     </span>
                     <span className="text-xs text-foreground/50">{getDomainFromUrl(product.url) || "Unknown store"}</span>
-                    <span className="font-bold tracking-[0.03em]">
+                    <span className="mt-2 font-bold tracking-[0.03em]">
                         LKR {formatPriceWithCommas(product.price)}
                     </span>
                 </div>

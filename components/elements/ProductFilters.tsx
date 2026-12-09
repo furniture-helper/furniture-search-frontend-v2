@@ -251,7 +251,7 @@ export default function ProductFilters({filters}: Props) {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Popover>
                 <PopoverTrigger
-                    className="inline-flex h-10 items-center justify-center gap-2 border border-foreground/30 bg-white px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 border border-foreground/30 bg-white px-4 text-sm font-medium text-foreground transition-colors hover:bg-foreground-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
                     <FilterIcon className="size-4"/>
                     <span>Filter</span>
@@ -337,15 +337,16 @@ export default function ProductFilters({filters}: Props) {
                     ? `Filters applied: ${filters.filterSummary.join(" · ")}`
                     : "No filters applied"}
             </span>
-            <Button
-                type="button"
-                variant="ghost"
-                disabled={!filters.hasActiveFilters}
-                onClick={filters.clearFilters}
-                className="h-auto rounded-none px-1 py-1 text-xs text-foreground/60 underline underline-offset-2"
-            >
-                Clear filters
-            </Button>
+            {filters.hasActiveFilters && (
+                <Button
+                    type="button"
+                    variant="ghost"
+                    onClick={filters.clearFilters}
+                    className="h-auto cursor-pointer rounded-none px-1 py-1 text-xs text-foreground/60 underline underline-offset-2"
+                >
+                    Clear filters
+                </Button>
+            )}
 
             {filters.storageError && (
                 <span role="status" className="w-full text-sm text-red-500">
