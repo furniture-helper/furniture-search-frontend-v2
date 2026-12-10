@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "wherecanibuythis.lk",
+    title: "Where can I buy this in Sri Lanka?",
     description: "Price history tracking and cross-site product matching for Sri Lankan retailers",
 };
 
@@ -31,13 +31,13 @@ export default function RootLayout({children}: LayoutProps<"/">) {
         <body className="min-h-screen flex flex-col bg-background font-sans">
         <GoogleTagManager/>
         <ToastProvider>
-        <FavouritesProvider>
-        <Header/>
-        <main className="flex min-h-[calc(100vh-72px)] flex-col">
-            {children}
-        </main>
-        <Footer/>
-        </FavouritesProvider>
+            <FavouritesProvider>
+                <Header/>
+                <main className="flex min-h-[calc(100vh-72px)] flex-col">
+                    {children}
+                </main>
+                <Footer/>
+            </FavouritesProvider>
         </ToastProvider>
         </body>
         </html>
