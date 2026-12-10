@@ -1,22 +1,36 @@
-"use client"
-
-import {useProduct} from "@/hooks/useProduct";
-import {useSearchParams} from "next/navigation";
+import type {Metadata} from "next";
 import ProductPageContent from "@/components/elements/ProductPageContent";
 import {Suspense} from "react";
 import Spinner from "@/components/ui/spinner";
+import {getProductMetadata, getServerProduct} from "@/utils/server-product";
 
-function ProductContent() {
-    const params = useSearchParams();
+type Props = {
+    searchParams: Promise<{url?: string | string[]}>;
+};
 
-    const url = params.get("url");
-    return <ProductPageContent {...useProduct(url)}/>;
+async function getProductUrl(searchParams: Props["searchParams"]): Promise<string | null> {
+    const {url} = await searchParams;
+    return Array.isArray(url) ? url[0] ?? null : url ?? null;
 }
 
-export default function Product() {
+export async function generateMetadata({searchParams}: Props): Promise<Metadata> {
+    const productUrl = await getProductUrl(searchParams);
+    const productResult = await getServerProduct("products", productUrl ?? undefined);
+
+    return getProductMetadata(productResult);
+}
+
+async function ProductContent({searchParams}: Props) {
+    const productUrl = await getProductUrl(searchParams);
+    const productResult = await getServerProduct("products", productUrl ?? undefined);
+
+    return <ProductPageContent {...productResult}/>;
+}
+
+export default function Product(props: Props) {
     return (
         <Suspense fallback={<Spinner label="Loading product" className="min-h-screen"/>}>
-            <ProductContent/>
+            <ProductContent {...props}/>
         </Suspense>
     );
 }

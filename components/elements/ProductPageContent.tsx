@@ -6,23 +6,41 @@ import PriceHistoryView from "@/components/elements/PriceHistoryView";
 import SimilarProducts from "@/components/elements/SimilarProducts";
 import {UseProductDataResult} from "@/hooks/useProductData";
 import Spinner from "@/components/ui/spinner";
-import {useEffect} from "react";
 
 type Props = UseProductDataResult & {
-    titleOverride?: string;
+    structuredData?: {
+        imageUrl: string | null;
+        availability: boolean | null;
+    } | null;
 };
 
 export default function ProductPageContent(props: Props) {
-    const {product, isLoading, error, titleOverride} = props;
+    const {product, isLoading, error, structuredData} = props;
 
-    useEffect(() => {
-        const title = titleOverride ?? (product?.title ? `${product.title} in Sri Lanka` : undefined);
-        if (title) {
-            document.title = title;
-        }
-    }, [product?.title, titleOverride]);
+    const productJsonLd = product ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: product.title,
+        ...(structuredData?.imageUrl ? {image: structuredData.imageUrl} : {}),
+        offers: {
+            "@type": "Offer",
+            url: product.url,
+            price: product.price.toString(),
+            priceCurrency: "LKR",
+            ...(typeof structuredData?.availability === "boolean"
+                ? {availability: `https://schema.org/${structuredData.availability ? "InStock" : "OutOfStock"}`}
+                : {}),
+        },
+    } : null;
 
     return (
+        <>
+        {productJsonLd && (
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{__html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c")}}
+            />
+        )}
         <div className="flex flex-col p-5">
             <PrimarySearchBar key={product?.title ?? ""} searchQuery={product?.title || ""}/>
 
@@ -43,5 +61,6 @@ export default function ProductPageContent(props: Props) {
                 )}
             </div>
         </div>
+        </>
     );
 }
