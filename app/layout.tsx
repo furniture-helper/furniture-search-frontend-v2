@@ -5,6 +5,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {ToastProvider} from "@/components/ui/toast";
 import {FavouritesProvider} from "@/hooks/useFavourites";
+import GoogleTagManager from "@/components/analytics/GoogleTagManager";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -28,6 +29,7 @@ export default function RootLayout({children}: LayoutProps<"/">) {
             className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
         >
         <body className="min-h-screen flex flex-col bg-background font-sans">
+        <GoogleTagManager/>
         <ToastProvider>
         <FavouritesProvider>
         <Header/>
