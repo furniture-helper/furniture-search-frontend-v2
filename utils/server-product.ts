@@ -106,7 +106,10 @@ export async function fetchServerProduct(
         const requestUrl = endpoint === "products"
             ? `${baseUrl}/products?url=${encodeURIComponent(productUrl ?? "")}`
             : `${baseUrl}/products/random`;
-        const response = await fetch(requestUrl, {cache: "no-store"});
+        const response = await fetch(
+            requestUrl,
+            endpoint === "products" ? {next: {revalidate: 3600}} : {cache: "no-store"},
+        );
 
         if (!response.ok) {
             throw new Error(`Request failed with status ${response.status}`);

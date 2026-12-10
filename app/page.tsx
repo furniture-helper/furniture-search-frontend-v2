@@ -1,10 +1,10 @@
-"use client";
-
+import {Suspense} from "react";
 import Tagline from "@/components/elements/Tagline";
 import PrimarySearchBar from "@/components/elements/PrimarySearchBar";
 import {Button} from "@/components/ui/button";
 import {ShuffleIcon} from "lucide-react";
 import TrackedSitesShowcase from "@/components/elements/TrackedSitesShowcase";
+import Spinner from "@/components/ui/spinner";
 
 export default function Home() {
     return (
@@ -23,7 +23,9 @@ export default function Home() {
                     </a>
                 </div>
             </section>
-            <TrackedSitesShowcase/>
+            <Suspense fallback={<Spinner label="Loading tracked sites" className="min-h-32"/>}>
+                <TrackedSitesShowcase/>
+            </Suspense>
         </div>
     );
 }

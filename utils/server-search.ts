@@ -53,7 +53,7 @@ export async function fetchServerSearchResults(searchQuery: string): Promise<Ser
         const baseUrl = apiBaseUrl.replace(/\/+$/, "");
         const response = await fetch(
             `${baseUrl}/products/search-grouped?query=${encodeURIComponent(searchQuery)}`,
-            {cache: "no-store"}
+            {next: {revalidate: 3600}}
         );
 
         if (!response.ok) {
