@@ -17,6 +17,18 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Configuration
+
+Set `AUTH_FRONTEND_URI` to the URL of the authentication frontend used by the Login button in the header.
+
+Set `AUTH_TOKEN_ENDPOINT` to the complete refresh endpoint URL. On app load, the auth provider sends a `POST` request to
+this URL with cookies included. A successful response must contain a non-empty string `access_token`; `email` and `role`
+are read from its JWT payload. The access token, email, and role are kept in memory only and exposed through the auth
+context for use by components.
+
+Set `AUTH_LOGOUT_ENDPOINT` to the complete logout endpoint URL. Logging out sends a `POST` request with cookies
+included, clears the in-memory access token, and synchronizes the logout across open tabs.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically

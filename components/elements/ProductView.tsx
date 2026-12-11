@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link";
 import type {ReactNode} from "react";
 import {useEffect, useState} from "react"
 import {Product} from "@/types/ProductTypes";
@@ -84,13 +85,13 @@ export default function ProductView(props: Props) {
                         <StockChip availability={props.product.availability}/>
                     </div>
 
-                    <a href={`${props.product.url}`} target="_blank" rel="noopener noreferrer">
+                    <Link href={`${props.product.url}`} target="_blank" rel="noopener noreferrer">
                         <Button variant="default"
                                 className="rounded-none bg-accent cursor-pointer hover:bg-accent/80 py-5 w-full">
                             <span className="font-bold text-xs">View on {getDomainFromUrl(props.product.url)}</span>
                             <ExternalLinkIcon className="text-accent-foreground"/>
                         </Button>
-                    </a>
+                    </Link>
 
                     <div className="flex flex-row justify-between items-center">
                         <LastUpdatedChip product={props.product}/>

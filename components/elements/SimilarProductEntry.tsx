@@ -1,6 +1,7 @@
 "use client";
 
 import {useState} from "react";
+import Link from "next/link";
 import {Product} from "@/types/ProductTypes";
 import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
 import {formatPriceWithCommas} from "@/utils/price-utils";
@@ -10,6 +11,7 @@ import {useMarkMatching} from "@/hooks/useMarkMatching";
 import {ThumbsDownButton, ThumbsUpButton} from "@/components/ui/matching-feedback-buttons";
 import {useToast} from "@/components/ui/toast";
 import Spinner from "@/components/ui/spinner";
+import {useAuth} from "@/hooks/useAuth";
 
 export type Props = {
     product: Product;
@@ -23,6 +25,8 @@ export default function SimilarProductsEntry(props: Props) {
     const [imageSrc, setImageSrc] = useState(props.product.imageUrl);
     const {markMatching, isLoading} = useMarkMatching();
     const {showToast} = useToast();
+    const {isAuthenticated, role} = useAuth();
+    const canProvideFeedback = isAuthenticated && role === "developer";
 
     const submitMark = async (isMatching: boolean) => {
         const result = await markMatching({
@@ -39,7 +43,7 @@ export default function SimilarProductsEntry(props: Props) {
 
     return (
         <div className="flex flex-row gap-2 border-b-1 border-foreground/10 p-2">
-            <a href={productPagePath} aria-label={props.product.title} className="shrink-0">
+            <Link href={productPagePath} aria-label={props.product.title} className="shrink-0">
                 <Image src={imageSrc}
                        alt={props.product.title}
                        width={50}
@@ -51,9 +55,9 @@ export default function SimilarProductsEntry(props: Props) {
                            }
                        }}
                 />
-            </a>
+            </Link>
             <div className="flex min-w-0 flex-1 flex-col gap-3">
-                <a href={productPagePath} className="flex flex-col">
+                <Link href={productPagePath} className="flex flex-col">
                     <div className="flex flex-row w-full justify-between">
                         <span className="font-bold text-sm">{props.product.title}</span>
                         <StockDot availability={props.product.availability}/>
@@ -61,25 +65,25 @@ export default function SimilarProductsEntry(props: Props) {
                     <span className="font-light text-sm text-foreground/50">
                         {getDomainFromUrl(props.product.url)}
                     </span>
-                </a>
+                </Link>
                 <div className="flex flex-row items-center justify-between gap-2">
-                    <a href={productPagePath} className="flex min-w-0 flex-col items-start">
+                    <Link href={productPagePath} className="flex min-w-0 flex-col items-start">
                         <span className="font-bold text-sm text-foreground/50">
                             LKR {formatPriceWithCommas(props.product.price)}
                         </span>
                         <span className="text-xs text-foreground/40">
                             Confidence: {props.confidence.toFixed(2)}
                         </span>
-                    </a>
+                    </Link>
                     <div className="flex h-9 shrink-0 items-center justify-center">
-                        {isLoading ? (
+                        {canProvideFeedback && (isLoading ? (
                             <Spinner label="Saving feedback" className="min-h-0 w-5"/>
                         ) : (
                             <div className="flex gap-1">
                                 <ThumbsUpButton onClick={() => submitMark(true)}/>
                                 <ThumbsDownButton onClick={() => submitMark(false)}/>
                             </div>
-                        )}
+                        ))}
                     </div>
                 </div>
             </div>

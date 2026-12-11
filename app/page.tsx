@@ -1,4 +1,5 @@
 import {Suspense} from "react";
+import Link from "next/link";
 import Tagline from "@/components/elements/Tagline";
 import PrimarySearchBar from "@/components/elements/PrimarySearchBar";
 import {Button} from "@/components/ui/button";
@@ -14,13 +15,13 @@ export default function Home() {
                     <Tagline/>
                     <PrimarySearchBar/>
 
-                    <a href={"/product/random"}>
+                    <Link href={"/product/random"}>
                         <Button type="submit" variant="default"
                                 className="rounded-none bg-accent cursor-pointer hover:bg-accent/80 p-5">
                             <span>I&#39;m feeling lucky</span>
                             <ShuffleIcon className="text-accent-foreground"/>
                         </Button>
-                    </a>
+                    </Link>
                 </div>
             </section>
             <Suspense fallback={<Spinner label="Loading tracked sites" className="min-h-32"/>}>
