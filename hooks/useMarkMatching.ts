@@ -1,4 +1,5 @@
 import {useState} from "react";
+import {useAuth} from "@/hooks/useAuth";
 
 export type MarkMatchingResult =
     | {success: true}
@@ -12,8 +13,13 @@ export type MatchingMark = {
 
 export function useMarkMatching() {
     const [isLoading, setIsLoading] = useState(false);
+    const {accessToken} = useAuth();
 
     const markMatching = async (mark: MatchingMark): Promise<MarkMatchingResult> => {
+        if (!accessToken) {
+            return {success: false, error: "You must be authenticated to mark products"};
+        }
+
         setIsLoading(true);
 
         try {
@@ -27,6 +33,7 @@ export function useMarkMatching() {
                 body: JSON.stringify(mark),
                 headers: {
                     "Content-Type": "application/json",
+                    "Authorization": `Bearer ${accessToken}`,
                 },
             });
 
