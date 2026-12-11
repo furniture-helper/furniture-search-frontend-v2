@@ -19,6 +19,14 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Configuration
 
+Set the server-only `SITE_URL` to the canonical HTTP(S) origin (without a path) used for sitemap URLs. Configure it at
+build time so the generated sitemap index and its referenced sitemaps use the correct origin.
+
+`/sitemap.xml` rewrites to the sitemap-index route, which indexes a static-pages sitemap and one sitemap per retailer
+domain. The sitemap uses
+`NEXT_PUBLIC_API_BASE_URL` to read domains from `/metadata` and product URLs and titles from
+`/products/all?domain=<domain>`.
+
 Set `AUTH_FRONTEND_URI` to the URL of the authentication frontend used by the Login button in the header.
 
 Set `AUTH_TOKEN_ENDPOINT` to the complete refresh endpoint URL. On app load, the auth provider sends a `POST` request to
