@@ -23,6 +23,15 @@ const nextConfig: NextConfig = {
         },
     },
     images: {
+        localPatterns: [
+            {
+                pathname: "/**",
+                search: "",
+            },
+            {
+                pathname: "/_next/image",
+            },
+        ],
         remotePatterns: [
             {
                 protocol: 'https',
