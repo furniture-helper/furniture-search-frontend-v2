@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import {ToastProvider} from "@/components/ui/toast";
+import {DialogProvider} from "@/components/ui/dialog-provider";
 import {FavouritesProvider} from "@/hooks/useFavourites";
 import {AuthProvider} from "@/hooks/useAuth";
 import GoogleTagManager from "@/components/analytics/GoogleTagManager";
@@ -31,20 +32,22 @@ export default function RootLayout({children}: LayoutProps<"/">) {
         >
         <body className="min-h-screen flex flex-col bg-background font-sans">
         <GoogleTagManager/>
-        <ToastProvider>
-            <AuthProvider
-                tokenEndpoint={process.env.AUTH_TOKEN_ENDPOINT}
-                logoutEndpoint={process.env.AUTH_LOGOUT_ENDPOINT}
-            >
-                <FavouritesProvider>
-                    <Header/>
-                    <main className="flex min-h-[calc(100vh-72px)] flex-col">
-                        {children}
-                    </main>
-                    <Footer/>
-                </FavouritesProvider>
-            </AuthProvider>
-        </ToastProvider>
+        <DialogProvider>
+            <ToastProvider>
+                <AuthProvider
+                    tokenEndpoint={process.env.AUTH_TOKEN_ENDPOINT}
+                    logoutEndpoint={process.env.AUTH_LOGOUT_ENDPOINT}
+                >
+                    <FavouritesProvider>
+                        <Header/>
+                        <main className="flex min-h-[calc(100vh-72px)] flex-col">
+                            {children}
+                        </main>
+                        <Footer/>
+                    </FavouritesProvider>
+                </AuthProvider>
+            </ToastProvider>
+        </DialogProvider>
         </body>
         </html>
     );

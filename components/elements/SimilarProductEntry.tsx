@@ -10,6 +10,7 @@ import Image from "next/image";
 import {useMarkMatching} from "@/hooks/useMarkMatching";
 import {ThumbsDownButton, ThumbsUpButton} from "@/components/ui/matching-feedback-buttons";
 import {useToast} from "@/components/ui/toast";
+import {useDialog} from "@/components/ui/dialog-provider";
 import Spinner from "@/components/ui/spinner";
 import {useAuth} from "@/hooks/useAuth";
 
@@ -25,6 +26,7 @@ export default function SimilarProductsEntry(props: Props) {
     const [imageSrc, setImageSrc] = useState(props.product.imageUrl);
     const {markMatching, isLoading} = useMarkMatching();
     const {showToast} = useToast();
+    const {showDialog} = useDialog();
     const {isAuthenticated, role} = useAuth();
     const canProvideFeedback = isAuthenticated && role === "developer";
 
@@ -37,7 +39,11 @@ export default function SimilarProductsEntry(props: Props) {
         if (result.success) {
             showToast(isMatching ? "Marked products as similar" : "Marked products as not similar");
         } else {
-            showToast(result.error, "error");
+            showDialog({
+                title: "Unable to mark product",
+                description: result.error,
+                variant: "error",
+            });
         }
     };
 
