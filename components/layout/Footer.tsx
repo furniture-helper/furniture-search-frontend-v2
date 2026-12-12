@@ -7,12 +7,14 @@ export default function Footer() {
             className="flex flex-row bg-accent-2 text-sm font-bold p-5 text-accent-foreground justify-between items-center">
             <div className="flex flex-col gap-6">
                 <span>wherecanibuythis.lk</span>
-                <Link href="/tracked-sites" className="text-xs font-light hover:underline hover:underline-offset-4">
-                    See tracked sites
-                </Link>
-                <Link href="/sitemap.xml" className="text-xs font-light hover:underline hover:underline-offset-4">
-                    Sitemap
-                </Link>
+                <div className="flex flex-col gap-1">
+                    <Link href="/tracked-sites" className="text-xs font-light hover:underline hover:underline-offset-4">
+                        See tracked sites
+                    </Link>
+                    <Link href="/sitemap.xml" className="text-xs font-light hover:underline hover:underline-offset-4">
+                        Sitemap
+                    </Link>
+                </div>
                 <span className="text-xs font-light">Made in Sri Lanka with 💛</span>
             </div>
 
