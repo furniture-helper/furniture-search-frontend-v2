@@ -6,6 +6,7 @@ import {Button} from "@/components/ui/button";
 import {ShuffleIcon} from "lucide-react";
 import TrackedSitesShowcase from "@/components/elements/TrackedSitesShowcase";
 import Spinner from "@/components/ui/spinner";
+import PopularSearches from "@/components/elements/PopularSearches";
 
 export default function Home() {
     return (
@@ -24,6 +25,7 @@ export default function Home() {
                     </Link>
                 </div>
             </section>
+            <PopularSearches/>
             <Suspense fallback={<Spinner label="Loading tracked sites" className="min-h-32"/>}>
                 <TrackedSitesShowcase/>
             </Suspense>

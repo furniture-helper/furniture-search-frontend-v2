@@ -3,11 +3,12 @@
 import ProductView from "@/components/elements/ProductView";
 import PrimarySearchBar from "@/components/elements/PrimarySearchBar";
 import PriceHistoryView from "@/components/elements/PriceHistoryView";
-import SimilarProducts from "@/components/elements/SimilarProducts";
 import {UseProductDataResult} from "@/hooks/useProductData";
 import Spinner from "@/components/ui/spinner";
+import type {ReactNode} from "react";
 
 type Props = UseProductDataResult & {
+    similarProductsContent: ReactNode;
     structuredData?: {
         imageUrl: string | null;
         availability: boolean | null;
@@ -53,7 +54,7 @@ export default function ProductPageContent(props: Props) {
                     <div className="flex flex-col gap-5">
                         <ProductView product={product}>
                             <PriceHistoryView product={product}/>
-                            <SimilarProducts product={product}/>
+                            {props.similarProductsContent}
                         </ProductView>
                     </div>
                 ) : (

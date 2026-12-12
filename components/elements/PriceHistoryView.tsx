@@ -3,6 +3,7 @@ import {usePriceHistory} from "@/hooks/usePriceHistory";
 import PriceHistoryChart from "@/components/elements/PriceHistoryChart";
 import PriceSummary from "@/components/elements/PriceSummary";
 import Spinner from "@/components/ui/spinner";
+import SubheaderText from "@/components/ui/subheader-text";
 
 export type Props = {
     product: Product;
@@ -13,7 +14,7 @@ export default function PriceHistoryView(props: Props) {
 
     return (
         <div className="flex flex-col gap-2 border-foreground/10 p-2">
-            <span className="font-serif text-lg">Price History</span>
+            <SubheaderText>Price History</SubheaderText>
             <span
                 className="font-light text-sm text-foreground/50 -mt-3">Tracked price history over the last 90 days</span>
             {error ? (
