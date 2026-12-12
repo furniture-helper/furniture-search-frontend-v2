@@ -10,6 +10,9 @@ export default function Footer() {
                 <Link href="/tracked-sites" className="text-xs font-light hover:underline hover:underline-offset-4">
                     See tracked sites
                 </Link>
+                <Link href="/sitemap.xml" className="text-xs font-light hover:underline hover:underline-offset-4">
+                    Sitemap
+                </Link>
                 <span className="text-xs font-light">Made in Sri Lanka with 💛</span>
             </div>
 
