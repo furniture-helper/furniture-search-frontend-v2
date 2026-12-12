@@ -20,6 +20,7 @@ export type ServerProductResult = {
     product: Product | null;
     isLoading: false;
     error: string | null;
+    notFound: boolean;
     structuredData: ProductStructuredData | null;
 };
 
@@ -93,7 +94,7 @@ export async function fetchServerProduct(
     productUrl?: string,
 ): Promise<ServerProductResult> {
     if (endpoint === "products" && !productUrl) {
-        return {product: null, isLoading: false, error: "No URL provided", structuredData: null};
+        return {product: null, isLoading: false, error: null, notFound: true, structuredData: null};
     }
 
     try {
@@ -111,11 +112,19 @@ export async function fetchServerProduct(
             endpoint === "products" ? {next: {revalidate: 3600}} : {cache: "no-store"},
         );
 
+        if (endpoint === "products" && response.status === 404) {
+            return {product: null, isLoading: false, error: null, notFound: true, structuredData: null};
+        }
+
         if (!response.ok) {
             throw new Error(`Request failed with status ${response.status}`);
         }
 
         const data: unknown = await response.json();
+        if (endpoint === "products" && data === null) {
+            return {product: null, isLoading: false, error: null, notFound: true, structuredData: null};
+        }
+
         if (!isProductApiResponse(data)) {
             throw new Error("Unexpected product response format");
         }
@@ -138,6 +147,7 @@ export async function fetchServerProduct(
             product,
             isLoading: false,
             error: null,
+            notFound: false,
             structuredData: {
                 imageUrl: getImageUrl(data.image_url),
                 availability: data.in_stock,
@@ -148,6 +158,7 @@ export async function fetchServerProduct(
             product: null,
             isLoading: false,
             error: getErrorMessage(error),
+            notFound: false,
             structuredData: null,
         };
     }

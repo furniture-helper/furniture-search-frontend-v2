@@ -6,6 +6,7 @@ import {Button} from "@/components/ui/button"
 import {useState} from "react"
 import {useRouter} from "next/navigation"
 import {sanitizeTextForUrl} from "@/utils/text-utils";
+import {normalizeProductUrlInput} from "@/utils/url-utils";
 
 export type Props = {
     searchQuery?: string
@@ -18,6 +19,12 @@ export default function PrimarySearchBar(props: Props) {
     function handleSearch() {
         const query = searchQuery.trim()
         if (!query) {
+            return
+        }
+
+        const productUrl = normalizeProductUrlInput(query)
+        if (productUrl) {
+            router.push(`/product?url=${encodeURIComponent(productUrl)}`)
             return
         }
 

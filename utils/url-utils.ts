@@ -22,6 +22,30 @@ export function normalizeUrl(url: string): string {
     return "";
 }
 
+export function normalizeProductUrlInput(value: string): string | null {
+    const trimmedValue = value.trim();
+    if (!trimmedValue) {
+        return null;
+    }
+
+    const hasHttpScheme = /^https?:\/\//i.test(trimmedValue);
+    const withoutScheme = trimmedValue.replace(/^(?:https?:)?\/\//i, "");
+    const hostname = withoutScheme.split(/[/?#]/, 1)[0].replace(/:\d+$/, "");
+    const isDomain = hostname.includes(".") && !hostname.startsWith(".");
+    if (!hasHttpScheme && !trimmedValue.startsWith("//") && !isDomain) {
+        return null;
+    }
+
+    try {
+        const normalizedUrl = new URL(hasHttpScheme ? trimmedValue : `https://${withoutScheme}`);
+        return normalizedUrl.protocol === "http:" || normalizedUrl.protocol === "https:"
+            ? normalizedUrl.href
+            : null;
+    } catch {
+        return null;
+    }
+}
+
 export function getProductPagePath(title: string, productUrl: string): string {
     return `/product/${sanitizeTextForUrl(title)}?url=${encodeURIComponent(productUrl)}`;
 }

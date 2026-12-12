@@ -6,9 +6,13 @@ import PriceHistoryView from "@/components/elements/PriceHistoryView";
 import {UseProductDataResult} from "@/hooks/useProductData";
 import Spinner from "@/components/ui/spinner";
 import type {ReactNode} from "react";
+import {useEffect} from "react";
+import {useRouter} from "next/navigation";
+import {getProductPagePath} from "@/utils/url-utils";
 
 type Props = UseProductDataResult & {
     similarProductsContent: ReactNode;
+    canonicalizeUrl?: boolean;
     structuredData?: {
         imageUrl: string | null;
         availability: boolean | null;
@@ -17,6 +21,16 @@ type Props = UseProductDataResult & {
 
 export default function ProductPageContent(props: Props) {
     const {product, isLoading, error, structuredData} = props;
+    const router = useRouter();
+    const canonicalPath = product ? getProductPagePath(product.title, product.url) : null;
+
+    useEffect(() => {
+        if (!props.canonicalizeUrl || !canonicalPath) {
+            return;
+        }
+
+        router.replace(canonicalPath, {scroll: false});
+    }, [props.canonicalizeUrl, canonicalPath, router]);
 
     const productJsonLd = product ? {
         "@context": "https://schema.org",
