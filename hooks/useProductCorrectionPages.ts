@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from "react";
+import {useAuth} from "@/hooks/useAuth";
 
 type SourcePageResponse = {
     url: string;
@@ -40,8 +41,13 @@ function getErrorMessage(error: unknown, fallback: string): string {
 async function fetchSignedPageUrl(
     endpoint: "source-crawled-page" | "source-minimized-page",
     productUrl: string,
+    accessToken: string | null,
     signal: AbortSignal,
 ): Promise<string> {
+    if (!accessToken) {
+        throw new Error("Your session is no longer authenticated. Please sign in again.");
+    }
+
     const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "");
     if (!apiBaseUrl) {
         throw new Error("API base URL is not configured");
@@ -49,6 +55,9 @@ async function fetchSignedPageUrl(
 
     const query = new URLSearchParams({url: productUrl});
     const response = await fetch(`${apiBaseUrl}/products/${endpoint}?${query}`, {
+        headers: {
+            "Authorization": `Bearer ${accessToken}`,
+        },
         cache: "no-store",
         signal,
     });
@@ -65,6 +74,7 @@ async function fetchSignedPageUrl(
 }
 
 export function useProductCorrectionPages(productUrl: string) {
+    const {accessToken} = useAuth();
     const [sourcePage, setSourcePage] = useState(EMPTY_PAGE_STATE);
     const [minimizedPage, setMinimizedPage] = useState(EMPTY_PAGE_STATE);
     const controllerRef = useRef<AbortController | null>(null);
@@ -83,7 +93,12 @@ export function useProductCorrectionPages(productUrl: string) {
 
         const loadSourcePage = async () => {
             try {
-                const url = await fetchSignedPageUrl("source-crawled-page", productUrl, controller.signal);
+                const url = await fetchSignedPageUrl(
+                    "source-crawled-page",
+                    productUrl,
+                    accessToken,
+                    controller.signal,
+                );
                 if (!controller.signal.aborted) {
                     setSourcePage({...EMPTY_PAGE_STATE, url});
                 }
@@ -96,7 +111,12 @@ export function useProductCorrectionPages(productUrl: string) {
 
         const loadMinimizedPage = async () => {
             try {
-                const url = await fetchSignedPageUrl("source-minimized-page", productUrl, controller.signal);
+                const url = await fetchSignedPageUrl(
+                    "source-minimized-page",
+                    productUrl,
+                    accessToken,
+                    controller.signal,
+                );
                 if (!controller.signal.aborted) {
                     setMinimizedPage({...EMPTY_PAGE_STATE, url});
                 }
@@ -112,7 +132,7 @@ export function useProductCorrectionPages(productUrl: string) {
 
         void loadSourcePage();
         void loadMinimizedPage();
-    }, [cancel, productUrl]);
+    }, [accessToken, cancel, productUrl]);
 
     useEffect(() => () => controllerRef.current?.abort(), []);
 
