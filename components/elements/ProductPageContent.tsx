@@ -1,6 +1,7 @@
 "use client";
 
 import ProductView from "@/components/elements/ProductView";
+import ProductCorrectionDrawer from "@/components/elements/ProductCorrectionDrawer";
 import PrimarySearchBar from "@/components/elements/PrimarySearchBar";
 import PriceHistoryView from "@/components/elements/PriceHistoryView";
 import {UseProductDataResult} from "@/hooks/useProductData";
@@ -70,6 +71,7 @@ export default function ProductPageContent(props: Props) {
                             <PriceHistoryView product={product}/>
                             {props.similarProductsContent}
                         </ProductView>
+                        <ProductCorrectionDrawer key={product.url} product={product}/>
                     </div>
                 ) : (
                     <span>Product not found</span>
