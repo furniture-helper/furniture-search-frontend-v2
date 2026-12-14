@@ -17,7 +17,7 @@ export default async function TrackedSitesShowcase() {
 
     return (
         <>
-            <div className="flex justify-center px-5 pb-4">
+            <div className="flex justify-center px-5">
                 <TrackedCatalogSummary metadata={metadata}/>
             </div>
             <TrackedSitesCarousel domains={metadata.domains}/>
