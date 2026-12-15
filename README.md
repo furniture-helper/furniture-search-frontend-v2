@@ -31,8 +31,8 @@ Set `AUTH_FRONTEND_URI` to the URL of the authentication frontend used by the Lo
 
 Set `AUTH_TOKEN_ENDPOINT` to the complete refresh endpoint URL. On app load, the auth provider sends a `POST` request to
 this URL with cookies included. A successful response must contain a non-empty string `access_token`; `email` and `role`
-are read from its JWT payload. The access token, email, and role are kept in memory only and exposed through the auth
-context for use by components.
+along with the optional `given_name` and `picture` claims are read from its JWT payload. The access token, email, role,
+given name, and picture are kept in memory only and exposed through the auth context for use by components.
 
 Set `AUTH_LOGOUT_ENDPOINT` to the complete logout endpoint URL. Logging out sends a `POST` request with cookies
 included, clears the in-memory access token, and synchronizes the logout across open tabs.

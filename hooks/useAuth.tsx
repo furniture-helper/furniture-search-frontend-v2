@@ -11,6 +11,8 @@ type AuthContextValue = {
     accessToken: string | null;
     email: string | null;
     role: string | null;
+    givenName: string | null;
+    picture: string | null;
     error: string | null;
     isLoggingOut: boolean;
     logout: () => Promise<void>;
@@ -30,11 +32,38 @@ function isAccessTokenResponse(value: unknown): value is AccessTokenResponse {
         && value.access_token.trim().length > 0;
 }
 
+type JwtClaims = {
+    email: string | null;
+    role: string | null;
+    givenName: string | null;
+    picture: string | null;
+};
+
+const EMPTY_JWT_CLAIMS: JwtClaims = {
+    email: null,
+    role: null,
+    givenName: null,
+    picture: null,
+};
+
+function getPictureClaim(value: unknown): string | null {
+    if (typeof value !== "string" || !value.trim()) return null;
+
+    const picture = value.trim();
+    if (picture.startsWith("/") && !picture.startsWith("//")) return picture;
+
+    try {
+        return new URL(picture).protocol === "https:" ? picture : null;
+    } catch {
+        return null;
+    }
+}
+
 // Decoded claims are for client-side UI only; the API must enforce authorization.
-function getJwtClaims(token: string): {email: string | null; role: string | null} {
+function getJwtClaims(token: string): JwtClaims {
     try {
         const payloadPart = token.split(".")[1];
-        if (!payloadPart) return {email: null, role: null};
+        if (!payloadPart) return EMPTY_JWT_CLAIMS;
 
         const base64 = payloadPart.replace(/-/g, "+").replace(/_/g, "/");
         const paddedBase64 = base64.padEnd(Math.ceil(base64.length / 4) * 4, "=");
@@ -42,16 +71,20 @@ function getJwtClaims(token: string): {email: string | null; role: string | null
         const payloadBytes = Uint8Array.from(binaryPayload, (character) => character.charCodeAt(0));
         const payload: unknown = JSON.parse(new TextDecoder().decode(payloadBytes));
         if (typeof payload !== "object" || payload === null || Array.isArray(payload)) {
-            return {email: null, role: null};
+            return EMPTY_JWT_CLAIMS;
         }
 
         const claims = payload as Record<string, unknown>;
         return {
             email: typeof claims.email === "string" && claims.email.trim() ? claims.email : null,
             role: typeof claims.role === "string" && claims.role.trim() ? claims.role : null,
+            givenName: typeof claims.given_name === "string" && claims.given_name.trim()
+                ? claims.given_name.trim()
+                : null,
+            picture: getPictureClaim(claims.picture),
         };
     } catch {
-        return {email: null, role: null};
+        return EMPTY_JWT_CLAIMS;
     }
 }
 
@@ -69,6 +102,8 @@ export function AuthProvider({
     const [accessToken, setAccessToken] = useState<string | null>(null);
     const [email, setEmail] = useState<string | null>(null);
     const [role, setRole] = useState<string | null>(null);
+    const [givenName, setGivenName] = useState<string | null>(null);
+    const [picture, setPicture] = useState<string | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
     const refreshControllerRef = useRef<AbortController | null>(null);
@@ -88,6 +123,8 @@ export function AuthProvider({
                 setAccessToken(null);
                 setEmail(null);
                 setRole(null);
+                setGivenName(null);
+                setPicture(null);
                 setStatus("unauthenticated");
                 setError(null);
                 router.replace("/");
@@ -99,6 +136,8 @@ export function AuthProvider({
             setAccessToken(null);
             setEmail(null);
             setRole(null);
+            setGivenName(null);
+            setPicture(null);
             setError(null);
 
             if (!tokenEndpoint) {
@@ -137,6 +176,8 @@ export function AuthProvider({
                 setAccessToken(payload.access_token);
                 setEmail(claims.email);
                 setRole(claims.role);
+                setGivenName(claims.givenName);
+                setPicture(claims.picture);
                 setStatus("authenticated");
             } catch (cause) {
                 if (controller.signal.aborted) return;
@@ -184,6 +225,8 @@ export function AuthProvider({
             setAccessToken(null);
             setEmail(null);
             setRole(null);
+            setGivenName(null);
+            setPicture(null);
             setStatus("unauthenticated");
             setIsLoggingOut(false);
             authChannelRef.current?.postMessage("LOGOUT");
@@ -199,6 +242,8 @@ export function AuthProvider({
             accessToken,
             email,
             role,
+            givenName,
+            picture,
             error,
             isLoggingOut,
             logout,

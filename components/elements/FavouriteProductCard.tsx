@@ -11,6 +11,7 @@ import {useFavourites} from "@/hooks/useFavourites";
 import {useToast} from "@/components/ui/toast";
 import {useProduct} from "@/hooks/useProduct";
 import Spinner from "@/components/ui/spinner";
+import StockDot from "@/components/elements/StockDot";
 
 export default function FavouriteProductCard({url}: {url: string}) {
     const fallbackImage = "/assets/no_image_available.jpg";
@@ -63,39 +64,46 @@ export default function FavouriteProductCard({url}: {url: string}) {
                 aria-label={`View ${product.title}`}
                 className="absolute inset-0 z-0 rounded-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
             />
-            <div className="pointer-events-none relative z-10 flex gap-3">
-                <Image
-                    src={imageSrc}
-                    alt={product.title}
-                    width={80}
-                    height={80}
-                    className="h-20 w-20 shrink-0 object-cover"
-                    onError={() => {
-                        if (!hasImageError) setHasImageError(true);
-                    }}
-                />
+            <div className="pointer-events-none relative z-10 flex flex-col gap-3">
+                <div className="flex gap-3">
+                    <Image
+                        src={imageSrc}
+                        alt={product.title}
+                        width={80}
+                        height={80}
+                        className="h-20 w-20 shrink-0 object-cover"
+                        onError={() => {
+                            if (!hasImageError) setHasImageError(true);
+                        }}
+                    />
 
-                <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="line-clamp-2 font-serif text-lg hover:underline">
-                        {product.title}
-                    </span>
-                    <span className="text-xs text-foreground/50">{getDomainFromUrl(product.url) || "Unknown store"}</span>
-                    <span className="mt-2 font-bold tracking-[0.03em]">
-                        LKR {formatPriceWithCommas(product.price)}
-                    </span>
+                    <div className="flex min-w-0 flex-1 flex-col">
+                        <span className="line-clamp-2 font-serif text-lg hover:underline">
+                            {product.title}
+                        </span>
+                        <span className="text-xs text-foreground/50">{getDomainFromUrl(product.url) || "Unknown store"}</span>
+                    </div>
                 </div>
 
-                <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    onClick={remove}
-                    aria-label={`Remove ${product.title} from favourites`}
-                    title="Remove from favourites"
-                    className="pointer-events-auto relative z-20 size-9 shrink-0 cursor-pointer rounded-none text-foreground/60 hover:bg-red-600/10 hover:text-red-600"
-                >
-                    <Trash2Icon aria-hidden="true" />
-                </Button>
+                <div className="flex items-center justify-between gap-2">
+                    <span className="font-bold tracking-[0.03em]">
+                        LKR {formatPriceWithCommas(product.price)}
+                    </span>
+                    <div className="flex items-center gap-2">
+                        <StockDot availability={product.availability} />
+                        <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            onClick={remove}
+                            aria-label={`Remove ${product.title} from favourites`}
+                            title="Remove from favourites"
+                            className="pointer-events-auto relative z-20 size-9 shrink-0 cursor-pointer rounded-none text-foreground/60 hover:bg-red-600/10 hover:text-red-600"
+                        >
+                            <Trash2Icon aria-hidden="true" />
+                        </Button>
+                    </div>
+                </div>
             </div>
         </article>
     );

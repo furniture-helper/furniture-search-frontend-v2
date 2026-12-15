@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import FavouritesHeaderButton from "@/components/ui/favourites-header-button";
 import LoginHeaderButton from "@/components/ui/login-header-button";
-import LogoutHeaderButton from "@/components/ui/logout-header-button";
+import ProfileMenu from "@/components/ui/profile-menu";
 
 export default function Header() {
     return (
@@ -22,7 +22,7 @@ export default function Header() {
             <div className="flex items-center gap-2">
                 <FavouritesHeaderButton/>
                 <LoginHeaderButton authFrontendUri={process.env.AUTH_FRONTEND_URI!}/>
-                <LogoutHeaderButton/>
+                <ProfileMenu/>
             </div>
         </header>
     );
