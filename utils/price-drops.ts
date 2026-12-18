@@ -21,6 +21,20 @@ function isHttpUrl(value: string): boolean {
     }
 }
 
+function isImageSource(value: string): boolean {
+    if (isHttpUrl(value)) {
+        return true;
+    }
+
+    try {
+        return value.startsWith("/") &&
+            !value.startsWith("//") &&
+            new URL(value, "https://local-image.invalid").origin === "https://local-image.invalid";
+    } catch {
+        return false;
+    }
+}
+
 function isPriceDrop(value: unknown): value is PriceDrop {
     return isRecord(value) &&
         typeof value.url === "string" &&
@@ -35,7 +49,7 @@ function isPriceDrop(value: unknown): value is PriceDrop {
         typeof value.title === "string" &&
         (value.image_url === undefined ||
             value.image_url === null ||
-            (typeof value.image_url === "string" && isHttpUrl(value.image_url)));
+            (typeof value.image_url === "string" && isImageSource(value.image_url)));
 }
 
 function isPriceDropsResponse(value: unknown): value is PriceDrop[] {
