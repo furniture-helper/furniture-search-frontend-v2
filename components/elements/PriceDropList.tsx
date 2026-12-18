@@ -18,6 +18,16 @@ function formatPercent(value: number): string {
     return Number.isInteger(value) ? value.toString() : value.toFixed(1);
 }
 
+function getImageSource(priceDrop: PriceDrop): string {
+    const imageUrl = priceDrop.image_url;
+    if (!imageUrl) {
+        return "/assets/no_image_available.jpg";
+    }
+
+    const resolvedImageUrl = new URL(imageUrl, priceDrop.url);
+    return resolvedImageUrl.pathname === "/_next/image" ? resolvedImageUrl.href : imageUrl;
+}
+
 export default async function PriceDropList({type, limit}: Props) {
     let priceDrops: PriceDrop[] = [];
     let error: string | null = null;
@@ -51,7 +61,7 @@ export default async function PriceDropList({type, limit}: Props) {
                             >
                                 <article className="flex items-center gap-4">
                                     <Image
-                                        src={priceDrop.image_url ?? "/assets/no_image_available.jpg"}
+                                        src={getImageSource(priceDrop)}
                                         alt={priceDrop.title}
                                         width={72}
                                         height={72}
