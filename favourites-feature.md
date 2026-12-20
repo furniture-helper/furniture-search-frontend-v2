@@ -2,9 +2,10 @@
 
 ## Summary
 
-Add a client-side **Favourites** feature that lets users save products for later. Favourites must be stored in browser
-`localStorage`, remain after page reloads, require no account or backend changes, and work consistently across desktop
-and mobile.
+Provide a **Favourites** feature that lets users save products for later. Signed-in users use the authenticated
+`/favourites` API as the source of truth; signed-out users keep favourites in browser `localStorage` under the stable
+`favourites` key. When a user signs in, any local favourites are submitted to the API in the background and then
+removed from local storage.
 
 ## User journeys
 
@@ -16,16 +17,22 @@ and mobile.
 
 ## Behaviour and state
 
-- Persist favourites across page reloads and navigation in the same browser.
-- Use `localStorage` with the stable key `favourites`.
-- Store an array containing only the unique, canonical `url` of each original source product.
+- Persist favourites across page reloads and navigation.
+- For signed-out users, store an array containing only unique source product URLs in `localStorage`; allow at most 10.
+- For signed-in users, use `GET /favourites`, `POST /favourites` and `DELETE /favourites` with bearer authentication.
+- Send `{ "product_url": "<url>" }` as the request body for POST and DELETE.
+- Treat the authenticated API list as authoritative; do not display local-storage items for signed-in users.
+- Migrate signed-out local entries with POST requests after sign-in. Suppress migration errors and remove the local
+  storage key after all attempts settle.
+- If an authenticated POST returns 409, explain that the maximum has been reached and link to `/favourites`.
 - Do not persist product titles, prices, images, availability, or any other API-derived fields.
 - Use the product's canonical `url` as its unique identity. Prevent duplicate entries when adding a product.
 - Preserve the most recently favourited product first, or another consistent explicit ordering, and maintain that
   ordering after reloads.
 - When a product is removed, remove only that product and update the UI immediately.
-- Gracefully handle missing, malformed, outdated, or unavailable `localStorage` data. Invalid entries should be ignored
-  or safely reset without crashing the page.
+- Gracefully handle missing, malformed, outdated, or unavailable `localStorage` data. Invalid entries should be
+  ignored or safely reset without crashing the page.
+- Show an explicit error and retry option if the authenticated favourites list cannot be loaded.
 - Keep the in-memory state and rendered UI synchronised across product and Favourites pages.
 - Optionally listen for storage events so favourites added or removed in another tab are reflected in open tabs.
 
@@ -46,7 +53,8 @@ and mobile.
 - Add an `/favourites` route with a page title and appropriate metadata.
 - Render each saved product in a responsive list or card grid using the existing product presentation patterns.
 - Fetch each saved product's current details from the API whenever the Favourites page is loaded or reloaded.
-- Refresh title, price, image, store/domain, availability, and all other displayed product details from the API response;
+- Refresh title, price, image, store/domain, availability, and all other displayed product details from the API
+  response;
   never render persisted price or availability snapshots.
 - Include the current product image, title, price, domain/store, and a remove control where practical.
 - Link the product title/image or an explicit View button to the existing product route.
@@ -78,7 +86,12 @@ and mobile.
 
 - [ ] A product can be added and removed from the product page.
 - [ ] The star is outlined when the product is not a favourite and filled when it is.
-- [ ] Favourites remain saved after a full page reload and browser navigation.
+- [ ] Signed-out favourites remain saved after a full page reload and browser navigation, up to 10 items.
+- [ ] Signed-in favourites are loaded from and persisted through the API.
+- [ ] Signing in migrates local favourites in the background, suppresses migration errors, and clears local storage when
+  all migration attempts complete.
+- [ ] A 409 add response and a local-storage limit both explain the limit and link to the Favourites page.
+- [ ] An authenticated list-load failure has a retry action.
 - [ ] `localStorage` contains source URLs only, with no persisted price, availability, title, or image snapshots.
 - [ ] Reloading `/favourites` fetches current product details from the API for every saved URL.
 - [ ] Opening `/favourites` shows every saved product without duplicates.

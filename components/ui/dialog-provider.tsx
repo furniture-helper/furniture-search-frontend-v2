@@ -1,6 +1,6 @@
 "use client"
 
-import {createContext, useCallback, useContext, useState} from "react"
+import {createContext, type ReactNode, useCallback, useContext, useState} from "react"
 import {CheckCircle2, CircleAlert} from "lucide-react"
 import {
     Dialog,
@@ -16,7 +16,7 @@ export type DialogVariant = "success" | "error"
 
 export type DialogOptions = {
     title: string
-    description: string
+    description: ReactNode
     variant: DialogVariant
     actionLabel?: string
 }
