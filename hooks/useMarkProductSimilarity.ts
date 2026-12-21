@@ -1,21 +1,21 @@
 import {useState} from "react";
 import {useAuth} from "@/hooks/useAuth";
 
-export type MarkMatchingResult =
-    | {success: true}
-    | {success: false; error: string};
+export type MarkProductSimilarityResult =
+    | { success: true }
+    | { success: false; error: string };
 
-export type MatchingMark = {
+export type ProductSimilarityMark = {
     url1: string;
     url2: string;
-    isMatching: boolean;
+    similarity: number;
 }
 
-export function useMarkMatching() {
+export function useMarkProductSimilarity() {
     const [isLoading, setIsLoading] = useState(false);
     const {accessToken} = useAuth();
 
-    const markMatching = async (mark: MatchingMark): Promise<MarkMatchingResult> => {
+    const markSimilarity = async (mark: ProductSimilarityMark): Promise<MarkProductSimilarityResult> => {
         if (!accessToken) {
             return {success: false, error: "You must be authenticated to mark products"};
         }
@@ -28,7 +28,7 @@ export function useMarkMatching() {
                 throw new Error("API base URL is not configured");
             }
 
-            const response = await fetch(`${apiBaseUrl}/products/mark-matching`, {
+            const response = await fetch(`${apiBaseUrl}/products/mark-similarity`, {
                 method: "POST",
                 body: JSON.stringify(mark),
                 headers: {
@@ -52,5 +52,5 @@ export function useMarkMatching() {
         }
     };
 
-    return {markMatching, isLoading};
+    return {markSimilarity, isLoading};
 }

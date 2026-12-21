@@ -46,7 +46,7 @@ export default function SimilarProductsEntry(props: Props) {
                         {domain}
                     </span>
                 </Link>
-                <div className="flex flex-row items-center justify-between gap-2">
+                <div className="flex flex-col items-start gap-2">
                     <Link href={productPagePath} className="flex min-w-0 flex-col items-start">
                         <span className="font-bold text-sm text-foreground/50">
                             LKR {formatPriceWithCommas(props.product.price)}

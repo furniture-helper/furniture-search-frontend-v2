@@ -1,32 +1,39 @@
 "use client";
 
-import {ThumbsDownButton, ThumbsUpButton} from "@/components/ui/matching-feedback-buttons";
+import {Button} from "@/components/ui/button";
 import {useToast} from "@/components/ui/toast";
 import {useDialog} from "@/components/ui/dialog-provider";
 import Spinner from "@/components/ui/spinner";
 import {useAuth} from "@/hooks/useAuth";
-import {useMarkMatching} from "@/hooks/useMarkMatching";
+import {useMarkProductSimilarity} from "@/hooks/useMarkProductSimilarity";
 
 type Props = {
     productUrl: string;
     sourceUrl: string;
 }
 
+const SIMILARITY_OPTIONS = [
+    {label: "Exact same", similarity: 1},
+    {label: "Same but different specs", similarity: 0.75},
+    {label: "Similar", similarity: 0.5},
+    {label: "Not similar", similarity: 0},
+] as const;
+
 export default function ProductMatchFeedback({productUrl, sourceUrl}: Props) {
-    const {markMatching, isLoading} = useMarkMatching();
+    const {markSimilarity, isLoading} = useMarkProductSimilarity();
     const {showToast} = useToast();
     const {showDialog} = useDialog();
     const {isAuthenticated, role} = useAuth();
     const canProvideFeedback = isAuthenticated && role === "developer";
 
-    const submitMark = async (isMatching: boolean) => {
-        const result = await markMatching({
+    const submitMark = async (label: string, similarity: number) => {
+        const result = await markSimilarity({
             url1: sourceUrl,
             url2: productUrl,
-            isMatching,
+            similarity,
         });
         if (result.success) {
-            showToast(isMatching ? "Marked products as similar" : "Marked products as not similar");
+            showToast(`Marked products as ${label.toLowerCase()}`);
         } else {
             showDialog({
                 title: "Unable to mark product",
@@ -37,14 +44,22 @@ export default function ProductMatchFeedback({productUrl, sourceUrl}: Props) {
     };
 
     return (
-        <div className="flex h-9 shrink-0 items-center justify-center">
+        <div className="flex min-w-0 max-w-full flex-wrap items-center justify-start gap-1">
             {canProvideFeedback && (isLoading ? (
                 <Spinner label="Saving feedback" className="min-h-0 w-5"/>
             ) : (
-                <div className="flex gap-1">
-                    <ThumbsUpButton onClick={() => submitMark(true)}/>
-                    <ThumbsDownButton onClick={() => submitMark(false)}/>
-                </div>
+                SIMILARITY_OPTIONS.map(({label, similarity}) => (
+                    <Button
+                        key={label}
+                        type="button"
+                        variant="outline"
+                        size="xs"
+                        className="h-auto min-h-6 whitespace-normal px-1.5 py-1 text-[0.7rem] leading-tight"
+                        onClick={() => submitMark(label, similarity)}
+                    >
+                        {label}
+                    </Button>
+                ))
             ))}
         </div>
     );
