@@ -29,8 +29,5 @@ export type ProductMetadata = {
 
 export type SimilarProductEntry = {
     product: Product;
-    title_similarity: number;
-    cosine_similarity: number;
-    combined_similarity: number;
     cosine_similarity_finetuned_768: number;
 }

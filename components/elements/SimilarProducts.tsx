@@ -23,7 +23,7 @@ async function AtOtherStoresContent({product}: Props) {
 
     const bestMatchByDomain = new Map<string, SimilarProductEntry>();
     for (const entry of similarProducts) {
-        if (entry.title_similarity < 0.3 || entry.cosine_similarity_finetuned_768 < 0.7) {
+        if (entry.cosine_similarity_finetuned_768 < 0.7) {
             continue;
         }
 

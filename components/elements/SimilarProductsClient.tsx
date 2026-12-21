@@ -14,8 +14,7 @@ type Props = {
 export default function SimilarProductsClient({similarProducts, sourceUrl, error}: Props) {
     const matchesBySimilarity = useMemo(
         () => similarProducts.filter((entry) =>
-            entry.title_similarity >= 0
-            && entry.cosine_similarity_finetuned_768 >= 0.5
+            entry.cosine_similarity_finetuned_768 >= 0.5
             && entry.cosine_similarity_finetuned_768 < 0.7
         ),
         [similarProducts]
