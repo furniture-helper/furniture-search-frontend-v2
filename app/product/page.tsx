@@ -1,7 +1,9 @@
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
+import {Suspense} from "react";
 import ProductPageContent from "@/components/elements/ProductPageContent";
 import SimilarProducts, {AtOtherStores} from "@/components/elements/SimilarProducts";
+import Spinner from "@/components/ui/spinner";
 import {getProductMetadata, getServerProduct} from "@/utils/server-product";
 
 export const instant = false;
@@ -22,7 +24,7 @@ export async function generateMetadata({searchParams}: Props): Promise<Metadata>
     return getProductMetadata(productResult);
 }
 
-export default async function Product({searchParams}: Props) {
+async function ProductContent({searchParams}: Props) {
     const productUrl = await getProductUrl(searchParams);
     const productResult = await getServerProduct("products", productUrl ?? undefined);
     if (productResult.notFound) {
@@ -43,5 +45,13 @@ export default async function Product({searchParams}: Props) {
             similarProductsContent={similarProductsContent}
             canonicalizeUrl
         />
+    );
+}
+
+export default function Product({searchParams}: Props) {
+    return (
+        <Suspense fallback={<Spinner label="Loading product" className="min-h-screen"/>}>
+            <ProductContent searchParams={searchParams}/>
+        </Suspense>
     );
 }

@@ -1,5 +1,5 @@
 {
-  "name": "furniture-search-v2",
+  "name": "furniture-search-v2-gen3-preview",
   "deploy": {
     "install": "npm ci",
     "build": "npx @aws-amplifygen3/adapter-nextjs",

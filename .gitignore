@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.amplify/
 /out/
 
 # production
