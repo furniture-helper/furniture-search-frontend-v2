@@ -12,6 +12,7 @@ import {useRouter} from "next/navigation";
 import {getProductPagePath} from "@/utils/url-utils";
 
 type Props = UseProductDataResult & {
+    atOtherStoresContent: ReactNode;
     similarProductsContent: ReactNode;
     canonicalizeUrl?: boolean;
     structuredData?: {
@@ -51,33 +52,34 @@ export default function ProductPageContent(props: Props) {
 
     return (
         <>
-        {productJsonLd && (
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{__html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c")}}
-            />
-        )}
-        <div className="flex flex-col p-5">
-            <PrimarySearchBar key={product?.title ?? ""} searchQuery={product?.title || ""}/>
+            {productJsonLd && (
+                <script
+                    type="application/ld+json"
+                    dangerouslySetInnerHTML={{__html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c")}}
+                />
+            )}
+            <div className="flex flex-col p-5">
+                <PrimarySearchBar key={product?.title ?? ""} searchQuery={product?.title || ""}/>
 
-            <div className="flex flex-col">
-                {error ? (
-                    <span className="text-red-500">{error}</span>
-                ) : isLoading ? (
-                    <Spinner label="Loading product" className="min-h-[60vh]"/>
-                ) : product ? (
-                    <div className="flex flex-col gap-5">
-                        <ProductView product={product}>
-                            <PriceHistoryView product={product}/>
-                            {props.similarProductsContent}
-                        </ProductView>
-                        <ProductCorrectionDrawer key={product.url} product={product}/>
-                    </div>
-                ) : (
-                    <span>Product not found</span>
-                )}
+                <div className="flex flex-col">
+                    {error ? (
+                        <span className="text-red-500">{error}</span>
+                    ) : isLoading ? (
+                        <Spinner label="Loading product" className="min-h-[60vh]"/>
+                    ) : product ? (
+                        <div className="flex flex-col gap-5">
+                            <ProductView product={product}>
+                                {props.atOtherStoresContent}
+                                <PriceHistoryView product={product}/>
+                                {props.similarProductsContent}
+                            </ProductView>
+                            <ProductCorrectionDrawer key={product.url} product={product}/>
+                        </div>
+                    ) : (
+                        <span>Product not found</span>
+                    )}
+                </div>
             </div>
-        </div>
         </>
     );
 }

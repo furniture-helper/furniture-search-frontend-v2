@@ -2,17 +2,12 @@
 
 import {useState} from "react";
 import Link from "next/link";
-import {Product} from "@/types/ProductTypes";
+import type {Product} from "@/types/ProductTypes";
 import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
 import {formatPriceWithCommas} from "@/utils/price-utils";
 import StockDot from "@/components/elements/StockDot";
 import Image from "next/image";
-import {useMarkMatching} from "@/hooks/useMarkMatching";
-import {ThumbsDownButton, ThumbsUpButton} from "@/components/ui/matching-feedback-buttons";
-import {useToast} from "@/components/ui/toast";
-import {useDialog} from "@/components/ui/dialog-provider";
-import Spinner from "@/components/ui/spinner";
-import {useAuth} from "@/hooks/useAuth";
+import ProductMatchFeedback from "@/components/elements/ProductMatchFeedback";
 
 export type Props = {
     product: Product;
@@ -23,29 +18,8 @@ export type Props = {
 export default function SimilarProductsEntry(props: Props) {
     const fallbackImage = "/assets/no_image_available.jpg";
     const productPagePath = getProductPagePath(props.product.title, props.product.url);
+    const domain = getDomainFromUrl(props.product.url);
     const [imageSrc, setImageSrc] = useState(props.product.imageUrl);
-    const {markMatching, isLoading} = useMarkMatching();
-    const {showToast} = useToast();
-    const {showDialog} = useDialog();
-    const {isAuthenticated, role} = useAuth();
-    const canProvideFeedback = isAuthenticated && role === "developer";
-
-    const submitMark = async (isMatching: boolean) => {
-        const result = await markMatching({
-            url1: props.sourceUrl,
-            url2: props.product.url,
-            isMatching,
-        });
-        if (result.success) {
-            showToast(isMatching ? "Marked products as similar" : "Marked products as not similar");
-        } else {
-            showDialog({
-                title: "Unable to mark product",
-                description: result.error,
-                variant: "error",
-            });
-        }
-    };
 
     return (
         <div className="flex flex-row gap-2 border-b-1 border-foreground/10 p-2">
@@ -69,7 +43,7 @@ export default function SimilarProductsEntry(props: Props) {
                         <StockDot availability={props.product.availability}/>
                     </div>
                     <span className="font-light text-sm text-foreground/50">
-                        {getDomainFromUrl(props.product.url)}
+                        {domain}
                     </span>
                 </Link>
                 <div className="flex flex-row items-center justify-between gap-2">
@@ -81,16 +55,7 @@ export default function SimilarProductsEntry(props: Props) {
                             Confidence: {props.confidence.toFixed(2)}
                         </span>
                     </Link>
-                    <div className="flex h-9 shrink-0 items-center justify-center">
-                        {canProvideFeedback && (isLoading ? (
-                            <Spinner label="Saving feedback" className="min-h-0 w-5"/>
-                        ) : (
-                            <div className="flex gap-1">
-                                <ThumbsUpButton onClick={() => submitMark(true)}/>
-                                <ThumbsDownButton onClick={() => submitMark(false)}/>
-                            </div>
-                        ))}
-                    </div>
+                    <ProductMatchFeedback productUrl={props.product.url} sourceUrl={props.sourceUrl}/>
                 </div>
             </div>
         </div>

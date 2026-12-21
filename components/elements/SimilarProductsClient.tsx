@@ -12,9 +12,17 @@ type Props = {
 };
 
 export default function SimilarProductsClient({similarProducts, sourceUrl, error}: Props) {
-    const products = useMemo(() => similarProducts.map((entry) => entry.product), [similarProducts]);
+    const matchesBySimilarity = useMemo(
+        () => similarProducts.filter((entry) =>
+            entry.title_similarity >= 0
+            && entry.cosine_similarity_finetuned_768 >= 0.5
+            && entry.cosine_similarity_finetuned_768 < 0.7
+        ),
+        [similarProducts]
+    );
+    const products = useMemo(() => matchesBySimilarity.map((entry) => entry.product), [matchesBySimilarity]);
     const filters = useProductFilters(products);
-    const visibleSimilarProducts = similarProducts.filter((entry) => filters.matchesProduct(entry.product));
+    const visibleSimilarProducts = matchesBySimilarity.filter((entry) => filters.matchesProduct(entry.product));
     const uniqueRetailers = Array.from(new Set(visibleSimilarProducts.map((entry) => new URL(entry.product.url).hostname)));
 
     return (
