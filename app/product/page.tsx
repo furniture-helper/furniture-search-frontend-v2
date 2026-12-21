@@ -1,7 +1,7 @@
 import type {Metadata} from "next";
 import {notFound} from "next/navigation";
 import ProductPageContent from "@/components/elements/ProductPageContent";
-import SimilarProducts from "@/components/elements/SimilarProducts";
+import SimilarProducts, {AtOtherStores} from "@/components/elements/SimilarProducts";
 import {getProductMetadata, getServerProduct} from "@/utils/server-product";
 
 export const instant = false;
@@ -29,6 +29,9 @@ export default async function Product({searchParams}: Props) {
         notFound();
     }
 
+    const atOtherStoresContent = productResult.product
+        ? <AtOtherStores product={productResult.product}/>
+        : null;
     const similarProductsContent = productResult.product
         ? <SimilarProducts product={productResult.product}/>
         : null;
@@ -36,6 +39,7 @@ export default async function Product({searchParams}: Props) {
     return (
         <ProductPageContent
             {...productResult}
+            atOtherStoresContent={atOtherStoresContent}
             similarProductsContent={similarProductsContent}
             canonicalizeUrl
         />
