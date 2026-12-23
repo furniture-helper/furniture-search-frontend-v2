@@ -94,7 +94,7 @@ export async function getServerSimilarProducts(
     requestUrl.searchParams.set("title_similarity_threshold", String(titleSimilarityThreshold));
     requestUrl.searchParams.set("cosine_similarity_threshold", String(cosineSimilarityThreshold));
 
-    const response = await fetch(requestUrl, {cache: "no-store"});
+    const response = await fetch(requestUrl, {next: {revalidate: 3600}});
     if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
     }
