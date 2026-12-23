@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import {useToast} from "@/components/ui/toast";
 import {useAuth} from "@/hooks/useAuth";
+import {isExternalImageSource} from "@/utils/image-utils";
 
 export default function ProfileMenu() {
     const router = useRouter();
@@ -44,6 +45,7 @@ export default function ProfileMenu() {
                 {picture && failedPicture !== picture ? (
                     <Image
                         src={picture}
+                        unoptimized={isExternalImageSource(picture)}
                         alt=""
                         width={36}
                         height={36}

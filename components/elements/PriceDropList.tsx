@@ -8,6 +8,7 @@ import {
 } from "@/utils/price-drops";
 import {formatPriceWithCommas} from "@/utils/price-utils";
 import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
+import {isExternalImageSource} from "@/utils/image-utils";
 
 type Props = {
     type: PriceDropType;
@@ -52,6 +53,7 @@ export default async function PriceDropList({type, limit}: Props) {
                 {visiblePriceDrops.map((priceDrop) => {
                     const savings = priceDrop.old_price - priceDrop.new_price;
                     const relativeSavings = (savings / priceDrop.old_price) * 100;
+                    const imageSrc = getImageSource(priceDrop);
 
                     return (
                         <li key={priceDrop.url} className="border-b border-border first:border-t">
@@ -61,7 +63,8 @@ export default async function PriceDropList({type, limit}: Props) {
                             >
                                 <article className="flex items-center gap-4">
                                     <Image
-                                        src={getImageSource(priceDrop)}
+                                        src={imageSrc}
+                                        unoptimized={isExternalImageSource(imageSrc)}
                                         alt={priceDrop.title}
                                         width={72}
                                         height={72}

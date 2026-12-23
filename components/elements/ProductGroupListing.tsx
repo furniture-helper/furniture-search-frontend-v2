@@ -5,6 +5,7 @@ import {Button} from "@/components/ui/button";
 import {ArrowRightIcon} from "lucide-react";
 import {ProductGroup} from "@/types/ProductTypes";
 import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
+import {isExternalImageSource} from "@/utils/image-utils";
 
 export type Props = {
     products: ProductGroup;
@@ -25,6 +26,7 @@ export default function ProductGroupListing(props: Props) {
     return (
         <div className="flex flex-col gap-2 border-foreground/10 border-b-2 p-2 items-center mb-5 rounded-sm">
             <Image src={bestPriceProduct.imageUrl}
+                   unoptimized={isExternalImageSource(bestPriceProduct.imageUrl)}
                    alt={bestPriceProduct.title}
                    width={200}
                    height={200}

@@ -13,6 +13,7 @@ import {Button} from "@/components/ui/button";
 import {CheckIcon, CopyIcon, ExternalLinkIcon} from "lucide-react";
 import LastUpdatedChip from "@/components/elements/LastUpdatedChip";
 import FavouriteToggleButton from "@/components/ui/favourite-toggle-button";
+import {isExternalImageSource} from "@/utils/image-utils";
 
 export type Props = {
     product: Product;
@@ -54,6 +55,7 @@ export default function ProductView(props: Props) {
                         isScrolled ? "gap-1 py-1 shadow-md" : "gap-2 py-3"
                     }`}>
                     <Image src={props.product.imageUrl}
+                           unoptimized={isExternalImageSource(props.product.imageUrl)}
                            alt={props.product.title}
                            width={200}
                            height={200}

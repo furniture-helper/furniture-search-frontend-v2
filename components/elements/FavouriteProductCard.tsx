@@ -12,6 +12,7 @@ import {useProduct} from "@/hooks/useProduct";
 import Spinner from "@/components/ui/spinner";
 import StockDot from "@/components/elements/StockDot";
 import {formatPriceWithCommas} from "@/utils/price-utils";
+import {isExternalImageSource} from "@/utils/image-utils";
 
 export default function FavouriteProductCard({url}: { url: string }) {
     const fallbackImage = "/assets/no_image_available.jpg";
@@ -73,6 +74,7 @@ export default function FavouriteProductCard({url}: { url: string }) {
                 <div className="flex gap-3">
                     <Image
                         src={imageSrc}
+                        unoptimized={isExternalImageSource(imageSrc)}
                         alt={product.title}
                         width={80}
                         height={80}
