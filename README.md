@@ -37,6 +37,24 @@ given name, and picture are kept in memory only and exposed through the auth con
 Set `AUTH_LOGOUT_ENDPOINT` to the complete logout endpoint URL. Logging out sends a `POST` request with cookies
 included, clears the in-memory access token, and synchronizes the logout across open tabs.
 
+## Docker
+
+Build the standalone production image, supplying the public API origin and the canonical site origin:
+
+```bash
+docker build \
+  --build-arg NEXT_PUBLIC_API_BASE_URL=https://api.example.com \
+  --build-arg SITE_URL=https://www.example.com \
+  -t furniture-search-frontend .
+```
+
+`NEXT_PUBLIC_API_BASE_URL` is embedded in the browser bundle, and `SITE_URL` is used when generating sitemaps.
+Run the image with:
+
+```bash
+docker run --rm -p 3000:3000 furniture-search-frontend
+```
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically
