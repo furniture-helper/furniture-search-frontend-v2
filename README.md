@@ -39,16 +39,19 @@ included, clears the in-memory access token, and synchronizes the logout across 
 
 ## Docker
 
-Build the standalone production image, supplying the public API origin and the canonical site origin:
+Build the standalone production image, supplying the public API, canonical site, and authentication URLs:
 
 ```bash
 docker build \
   --build-arg NEXT_PUBLIC_API_BASE_URL=https://api.example.com \
   --build-arg SITE_URL=https://www.example.com \
+  --build-arg AUTH_FRONTEND_URI=https://auth.example.com/login \
+  --build-arg AUTH_TOKEN_ENDPOINT=https://auth.example.com/oauth/token \
+  --build-arg AUTH_LOGOUT_ENDPOINT=https://auth.example.com/oauth/logout \
   -t furniture-search-frontend .
 ```
 
-`NEXT_PUBLIC_API_BASE_URL` is embedded in the browser bundle, and `SITE_URL` is used when generating sitemaps.
+These values configure the app at build time; the URLs are used by the browser for API and authentication requests.
 Run the image with:
 
 ```bash
