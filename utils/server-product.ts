@@ -109,7 +109,7 @@ export async function fetchServerProduct(
             : `${baseUrl}/products/random`;
         const response = await fetch(
             requestUrl,
-            endpoint === "products" ? {next: {revalidate: 3600}} : {cache: "no-store"},
+            endpoint === "products" ? {next: {revalidate: 43200}} : {cache: "no-store"},
         );
 
         if (endpoint === "products" && response.status === 404) {

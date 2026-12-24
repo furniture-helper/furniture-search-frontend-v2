@@ -63,7 +63,7 @@ async function fetchPriceDrops(endpoint: PriceDropType): Promise<PriceDrop[]> {
     }
 
     const response = await fetch(`${apiBaseUrl}/price-drops/${endpoint}`, {
-        cache: "no-store",
+        next: {revalidate: 3600},
     });
     if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);

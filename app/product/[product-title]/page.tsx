@@ -9,6 +9,8 @@ import {cacheLife} from "next/cache";
 
 export const instant = false;
 
+const PRODUCT_CACHE_LIFE = {stale: 300, revalidate: 43200, expire: 86400};
+
 type Props = {
     searchParams: Promise<{ url?: string | string[] }>;
 };
@@ -25,7 +27,7 @@ export async function generateMetadata({searchParams}: Props): Promise<Metadata>
 
 async function getCachedProductMetadata(productUrl: string | null): Promise<Metadata> {
     "use cache";
-    cacheLife("hours");
+    cacheLife(PRODUCT_CACHE_LIFE);
 
     const productResult = await getServerProduct("products", productUrl ?? undefined);
     return getProductMetadata(productResult);
@@ -33,7 +35,7 @@ async function getCachedProductMetadata(productUrl: string | null): Promise<Meta
 
 async function CachedProductContent({productUrl}: { productUrl: string | null }) {
     "use cache";
-    cacheLife("hours");
+    cacheLife(PRODUCT_CACHE_LIFE);
 
     const productResult = await getServerProduct("products", productUrl ?? undefined);
     if (productResult.notFound) {

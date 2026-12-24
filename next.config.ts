@@ -1,5 +1,9 @@
 import type {NextConfig} from "next";
 
+const oneHourCacheControl = "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400";
+const twelveHourCacheControl = "public, max-age=300, s-maxage=43200, stale-while-revalidate=86400";
+const noStoreCacheControl = "private, no-store, max-age=0, must-revalidate";
+
 const nextConfig: NextConfig = {
     /* config options here */
     output: "standalone",
@@ -18,11 +22,92 @@ const nextConfig: NextConfig = {
     async headers() {
         return [
             {
+                source: "/",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: oneHourCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/tracked-sites",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: oneHourCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/robots.txt",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: oneHourCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/sitemap-index",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: twelveHourCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/sitemap/:path*",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: twelveHourCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/search/:path*",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: oneHourCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/price-drops/:path*",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: oneHourCacheControl,
+                    },
+                ],
+            },
+            {
                 source: "/product/:path*",
                 headers: [
                     {
                         key: "Cache-Control",
-                        value: "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+                        value: twelveHourCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/product/random",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: noStoreCacheControl,
+                    },
+                ],
+            },
+            {
+                source: "/favourites",
+                headers: [
+                    {
+                        key: "Cache-Control",
+                        value: noStoreCacheControl,
                     },
                 ],
             },
