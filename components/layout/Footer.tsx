@@ -7,7 +7,7 @@ export default function Footer() {
             className="flex flex-row bg-accent-2 text-sm font-bold p-5 text-accent-foreground justify-between items-center">
             <div className="flex flex-col gap-6">
                 <span>wherecanibuythis.lk</span>
-                <div className="flex flex-col gap-1">
+                <div className="flex flex-col gap-3">
                     <Link href="/tracked-sites" className="text-xs font-light hover:underline hover:underline-offset-4">
                         See tracked sites
                     </Link>

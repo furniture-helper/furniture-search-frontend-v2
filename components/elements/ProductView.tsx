@@ -57,6 +57,8 @@ export default function ProductView(props: Props) {
                            alt={props.product.title}
                            width={200}
                            height={200}
+                           loading="eager"
+                           fetchPriority="high"
                            className={`object-cover transition-all duration-200 ${
                                isScrolled ? "h-16 w-16" : "h-[200px] w-[200px]"
                            }`}

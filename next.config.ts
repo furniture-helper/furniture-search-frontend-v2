@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     output: "standalone",
     cacheComponents: true,
     partialPrefetching: true,
+    // Preserve Next's default HTML-limited bots while also matching Lighthouse user-agent variants.
+    htmlLimitedBots: /[\w-]+-Google|Google-[\w-]+|Chrome-Lighthouse|Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i,
     async rewrites() {
         return {
             beforeFiles: [
