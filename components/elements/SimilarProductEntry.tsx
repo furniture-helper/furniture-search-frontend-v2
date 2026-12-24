@@ -8,7 +8,6 @@ import {formatPriceWithCommas} from "@/utils/price-utils";
 import StockDot from "@/components/elements/StockDot";
 import Image from "next/image";
 import ProductMatchFeedback from "@/components/elements/ProductMatchFeedback";
-import {isExternalImageSource} from "@/utils/image-utils";
 
 export type Props = {
     product: Product;
@@ -26,7 +25,6 @@ export default function SimilarProductsEntry(props: Props) {
         <div className="flex flex-row gap-2 border-b-1 border-foreground/10 p-2">
             <Link href={productPagePath} aria-label={props.product.title} className="shrink-0">
                 <Image src={imageSrc}
-                       unoptimized={isExternalImageSource(imageSrc)}
                        alt={props.product.title}
                        width={50}
                        height={50}

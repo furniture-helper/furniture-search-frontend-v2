@@ -8,7 +8,6 @@ import {
 } from "@/utils/price-drops";
 import {formatPriceWithCommas} from "@/utils/price-utils";
 import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
-import {isExternalImageSource} from "@/utils/image-utils";
 
 type Props = {
     type: PriceDropType;
@@ -64,7 +63,6 @@ export default async function PriceDropList({type, limit}: Props) {
                                 <article className="flex items-center gap-4">
                                     <Image
                                         src={imageSrc}
-                                        unoptimized={isExternalImageSource(imageSrc)}
                                         alt={priceDrop.title}
                                         width={72}
                                         height={72}

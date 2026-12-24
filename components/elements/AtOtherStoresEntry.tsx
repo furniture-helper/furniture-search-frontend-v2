@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import type {Product} from "@/types/ProductTypes";
 import {getDomainFromUrl, getProductPagePath} from "@/utils/url-utils";
-import {isExternalImageSource} from "@/utils/image-utils";
 import {getBrandLogo} from "@/utils/logo-utils";
 import {formatPriceWithCommas} from "@/utils/price-utils";
 import StockDot from "@/components/elements/StockDot";
@@ -28,7 +27,6 @@ export default function AtOtherStoresEntry(props: Props) {
             <Link href={productPagePath} aria-label={props.product.title} className="shrink-0">
                 <Image
                     src={imageSrc}
-                    unoptimized={isExternalImageSource(imageSrc)}
                     alt={props.product.title}
                     width={50}
                     height={50}

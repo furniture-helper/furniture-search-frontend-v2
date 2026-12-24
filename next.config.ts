@@ -37,6 +37,7 @@ const nextConfig: NextConfig = {
         },
     },
     images: {
+        minimumCacheTTL: 172800,
         localPatterns: [
             {
                 pathname: "/**",
@@ -49,6 +50,10 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             {
                 protocol: 'https',
+                hostname: '**',
+            },
+            {
+                protocol: 'http',
                 hostname: '**',
             },
         ],
