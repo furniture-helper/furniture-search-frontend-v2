@@ -42,6 +42,10 @@
   data may omit an image.
 - Make interactive controls keyboard accessible, label icon-only controls, provide visible focus states, and preserve
   clear loading, empty, error, and disabled states.
+- Give every page a useful meta description, using route-specific descriptions when available and a meaningful
+  inherited fallback for dynamic or unavailable content.
+- Ensure every button and link has a discernible accessible name, using visible text where possible and an accessible
+  label for icon-only controls. Avoid nesting interactive buttons and links.
 - Preserve the product's lightweight, minimal shopping-comparison character and existing accent/color tokens unless a
   task explicitly calls for a redesign. Prices are displayed in LKR.
 - Respect responsive layouts and reduced-motion preferences when adding layout or animation behavior.
@@ -54,3 +58,17 @@
   and used.
 - Keep changes focused. Do not edit `.env`, generated `.next/` output, or dependency lockfiles unless the task requires
   it.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read
+the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next`
+package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at
+`node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted
+change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

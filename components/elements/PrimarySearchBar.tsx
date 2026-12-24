@@ -47,6 +47,7 @@ export default function PrimarySearchBar(props: Props) {
                 <InputGroupInput
                     className="focus:bg-transparent focus:outline-none focus:shadow-none focus-visible:ring-0 focus-visible:border-transparent"
                     placeholder="Product name or URL"
+                    aria-label="Product name or URL"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -57,8 +58,9 @@ export default function PrimarySearchBar(props: Props) {
 
                 <InputGroupAddon align="inline-end">
                     <Button type="submit" variant="default" disabled={!searchQuery.trim()}
+                            aria-label="Search products"
                             className="rounded-none bg-accent cursor-pointer hover:bg-accent/80">
-                        <ArrowRightIcon className="text-accent-foreground"/>
+                        <ArrowRightIcon aria-hidden="true" className="text-accent-foreground"/>
                     </Button>
                 </InputGroupAddon>
 

@@ -9,6 +9,12 @@ import Spinner from "@/components/ui/spinner";
 import PopularSearches from "@/components/elements/PopularSearches";
 import AbsolutePriceDrops from "@/components/elements/AbsolutePriceDrops";
 import RelativePriceDrops from "@/components/elements/RelativePriceDrops";
+import type {Metadata} from "next";
+
+export const metadata: Metadata = {
+    title: "Where can I buy this in Sri Lanka?",
+    description: "Search Sri Lankan retailers, compare product prices, track price history, and discover current deals.",
+};
 
 export default function Home() {
     return (
@@ -18,13 +24,16 @@ export default function Home() {
                     <Tagline/>
                     <PrimarySearchBar/>
 
-                    <Link href={"/product/random"}>
-                        <Button type="submit" variant="default"
-                                className="rounded-none bg-accent cursor-pointer hover:bg-accent/80 p-5">
-                            <span>I&#39;m feeling lucky</span>
-                            <ShuffleIcon className="text-accent-foreground"/>
-                        </Button>
-                    </Link>
+                    <Button
+                        nativeButton={false}
+                        role="link"
+                        render={<Link href="/product/random"/>}
+                        variant="default"
+                        className="rounded-none bg-accent cursor-pointer hover:bg-accent/80 p-5"
+                    >
+                        <span>I&#39;m feeling lucky</span>
+                        <ShuffleIcon aria-hidden="true" className="text-accent-foreground"/>
+                    </Button>
                 </div>
             </section>
             <PopularSearches/>

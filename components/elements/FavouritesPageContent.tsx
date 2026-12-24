@@ -42,11 +42,14 @@ export default function FavouritesPageContent() {
                     <p className="mt-2 max-w-md text-sm text-foreground/60">
                         Open a product and use the star button to save it here for later.
                     </p>
-                    <Link href="/" className="mt-5">
-                        <Button className="cursor-pointer rounded-none bg-accent hover:bg-accent/80">
-                            Browse products
-                        </Button>
-                    </Link>
+                    <Button
+                        nativeButton={false}
+                        role="link"
+                        render={<Link href="/"/>}
+                        className="mt-5 cursor-pointer rounded-none bg-accent hover:bg-accent/80"
+                    >
+                        Browse products
+                    </Button>
                 </div>
             ) : (
                 <div>

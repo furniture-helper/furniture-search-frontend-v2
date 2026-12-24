@@ -58,6 +58,7 @@ export default async function PriceDropList({type, limit}: Props) {
                         <li key={priceDrop.url} className="border-b border-border first:border-t">
                             <Link
                                 href={getProductPagePath(priceDrop.title, priceDrop.url)}
+                                aria-label={`View ${priceDrop.title}`}
                                 className="group block p-3 transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                             >
                                 <article className="flex items-center gap-4">

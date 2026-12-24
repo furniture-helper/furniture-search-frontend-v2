@@ -11,7 +11,11 @@ export default function TrackedCatalogSummary({metadata}: {metadata: CatalogMeta
         <p className="text-sm text-foreground/50" aria-live="polite">
             Tracking <span className="font-semibold text-accent">{formatCount(metadata.product_count)}</span>{" "}
             {productLabel} across{" "}
-            <Link href="/tracked-sites" className="font-semibold text-accent hover:underline">
+            <Link
+                href="/tracked-sites"
+                aria-label={`View ${formatCount(siteCount)} tracked ${siteLabel}`}
+                className="font-semibold text-accent hover:underline"
+            >
                 {formatCount(siteCount)} {siteLabel}
             </Link>
         </p>

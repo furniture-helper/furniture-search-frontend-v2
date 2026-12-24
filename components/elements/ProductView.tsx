@@ -85,13 +85,22 @@ export default function ProductView(props: Props) {
                         <StockChip availability={props.product.availability}/>
                     </div>
 
-                    <Link href={`${props.product.url}`} target="_blank" rel="noopener noreferrer">
-                        <Button variant="default"
-                                className="rounded-none bg-accent cursor-pointer hover:bg-accent/80 py-5 w-full">
-                            <span className="font-bold text-xs">View on {getDomainFromUrl(props.product.url)}</span>
-                            <ExternalLinkIcon className="text-accent-foreground"/>
-                        </Button>
-                    </Link>
+                    <Button
+                        nativeButton={false}
+                        role="link"
+                        render={
+                            <Link
+                                href={props.product.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            />
+                        }
+                        variant="default"
+                        className="rounded-none bg-accent cursor-pointer hover:bg-accent/80 py-5 w-full"
+                    >
+                        <span className="font-bold text-xs">View on {getDomainFromUrl(props.product.url)}</span>
+                        <ExternalLinkIcon aria-hidden="true" className="text-accent-foreground"/>
+                    </Button>
 
                     <div className="flex flex-row justify-between items-center">
                         <LastUpdatedChip product={props.product}/>

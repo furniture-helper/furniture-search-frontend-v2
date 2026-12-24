@@ -19,8 +19,13 @@ export default function Footer() {
             </div>
 
             <div>
-                <Link href="https://github.com/furniture-helper" target="_blank" rel="noopener noreferrer">
-                    <CodeXmlIcon className="inline-block mr-2" size={16}/>
+                <Link
+                    href="https://github.com/furniture-helper"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="wherecanibuythis.lk repositories on GitHub"
+                >
+                    <CodeXmlIcon className="inline-block mr-2" size={16} aria-hidden="true"/>
                 </Link>
             </div>
         </div>
