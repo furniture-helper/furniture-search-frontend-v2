@@ -6,6 +6,5 @@ export const metadata: Metadata = {
     description: "View products saved to your favourites.",
 };
 
-export default function FavouritesPage() {
     return <FavouritesPageContent />;
 }
