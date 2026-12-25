@@ -1,5 +1,5 @@
 import type {SimilarProductEntry} from "@/types/ProductTypes";
-import {normalizeUrl} from "@/utils/url-utils";
+import {getDomainFromUrl, normalizeUrl} from "@/utils/url-utils";
 
 type ProductApiResponse = {
     url: string;
@@ -79,6 +79,30 @@ function mapApiEntryToSimilarProduct(entry: SimilarProductApiEntry): SimilarProd
     };
 }
 
+function filterDuplicateSimilarProducts(entries: SimilarProductEntry[]): SimilarProductEntry[] {
+    const bestMatchByTitleAndDomain = new Map<string, SimilarProductEntry>();
+
+    for (const entry of entries) {
+        const title = entry.product.title.trim().toLowerCase();
+        const domain = getDomainFromUrl(entry.product.url).trim().toLowerCase();
+        const key = JSON.stringify([title, domain]);
+        const currentMatch = bestMatchByTitleAndDomain.get(key);
+
+        if (
+            !currentMatch
+            || (entry.product.availability && !currentMatch.product.availability)
+            || (
+                entry.product.availability === currentMatch.product.availability
+                && entry.product.price < currentMatch.product.price
+            )
+        ) {
+            bestMatchByTitleAndDomain.set(key, entry);
+        }
+    }
+
+    return Array.from(bestMatchByTitleAndDomain.values());
+}
+
 export async function getServerSimilarProducts(
     productUrl: string,
     titleSimilarityThreshold: number,
@@ -104,5 +128,6 @@ export async function getServerSimilarProducts(
         throw new Error("No similar products found.");
     }
 
-    return getSimilarProductEntries(data).map(mapApiEntryToSimilarProduct);
+    const similarProducts = getSimilarProductEntries(data).map(mapApiEntryToSimilarProduct);
+    return filterDuplicateSimilarProducts(similarProducts);
 }
