@@ -60,7 +60,7 @@ export default function ProductPageContent(props: Props) {
                 />
             )}
             <div className="flex flex-col p-5">
-                <PrimarySearchBar key={product?.title ?? ""} searchQuery={product?.title || ""}/>
+                <PrimarySearchBar/>
 
                 <div className="flex flex-col">
                     {error ? (
