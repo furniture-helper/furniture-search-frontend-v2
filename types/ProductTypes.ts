@@ -25,6 +25,7 @@ export type ProductMetadata = {
     last_minimized_at: Date | null;
     last_classified_at: Date | null;
     last_inferred_at: Date | null;
+    last_embedded_at: Date | null;
 }
 
 export type SimilarProductEntry = {

@@ -15,6 +15,7 @@ type ProductMetadataApiResponse = {
     last_minimized_at: string | null;
     last_classified_at: string | null;
     last_inferred_at: string | null;
+    last_embedded_at?: string | null;
 };
 
 export function useProductMetadata(url: string | null): UseProductMetadataResult {
@@ -62,6 +63,7 @@ export function useProductMetadata(url: string | null): UseProductMetadataResult
                         last_minimized_at: data.last_minimized_at ? new Date(data.last_minimized_at) : null,
                         last_classified_at: data.last_classified_at ? new Date(data.last_classified_at) : null,
                         last_inferred_at: data.last_inferred_at ? new Date(data.last_inferred_at) : null,
+                        last_embedded_at: data.last_embedded_at ? new Date(data.last_embedded_at) : null,
                     });
                 }
             } catch (err) {

@@ -10,6 +10,7 @@ import type {ReactNode} from "react";
 import {useEffect} from "react";
 import {useRouter} from "next/navigation";
 import {getProductPagePath} from "@/utils/url-utils";
+import ProductMetadata from "@/components/elements/ProductMetadata";
 
 type Props = UseProductDataResult & {
     atOtherStoresContent: ReactNode;
@@ -69,6 +70,7 @@ export default function ProductPageContent(props: Props) {
                     ) : product ? (
                         <div className="flex flex-col gap-5">
                             <ProductView product={product}>
+                                <ProductMetadata productUrl={product.url}/>
                                 {props.atOtherStoresContent}
                                 <PriceHistoryView product={product}/>
                                 {props.similarProductsContent}
