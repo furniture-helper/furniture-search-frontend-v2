@@ -7,25 +7,22 @@ import {formatPriceWithCommas} from "@/utils/price-utils";
 import {Product} from "@/types/ProductTypes";
 import {Button} from "@/components/ui/button";
 import {Checkbox} from "@/components/ui/checkbox";
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from "@/components/ui/popover";
+import {Popover, PopoverContent, PopoverTrigger,} from "@/components/ui/popover";
 import {RadioGroup, RadioGroupItem} from "@/components/ui/radio-group";
 import {Slider} from "@/components/ui/slider";
 
-const FILTER_STORAGE_KEY = "productFilters.preferences.v1";
+const FILTER_STORAGE_KEY = "productFilters.preferences.v2";
+const PREVIOUS_FILTER_STORAGE_KEY = "productFilters.preferences.v1";
 const LEGACY_AVAILABILITY_STORAGE_KEY = "searchResults.inStockOnly";
 type PersistedFilters = {
     availability: "all" | "in-stock";
-    sites: string[];
+    excludedSites: string[];
     storageError: boolean;
 };
 
 const defaultPersistedFilters: PersistedFilters = {
     availability: "all",
-    sites: [],
+    excludedSites: [],
     storageError: false,
 };
 
@@ -42,15 +39,38 @@ function readPersistedFilters(): PersistedFilters {
                 parsed !== null &&
                 "availability" in parsed &&
                 (parsed.availability === "all" || parsed.availability === "in-stock") &&
-                "sites" in parsed &&
-                Array.isArray(parsed.sites) &&
-                parsed.sites.every((site) => typeof site === "string")
+                "excludedSites" in parsed &&
+                Array.isArray(parsed.excludedSites) &&
+                parsed.excludedSites.every((site) => typeof site === "string")
             ) {
                 return {
                     availability: parsed.availability,
-                    sites: parsed.sites,
+                    excludedSites: parsed.excludedSites,
                     storageError: false,
                 };
+            }
+
+            return defaultPersistedFilters;
+        }
+
+        const previousStoredValue = window.localStorage.getItem(PREVIOUS_FILTER_STORAGE_KEY);
+        if (previousStoredValue !== null) {
+            const parsed: unknown = JSON.parse(previousStoredValue);
+            if (
+                typeof parsed === "object" &&
+                parsed !== null &&
+                "availability" in parsed &&
+                (parsed.availability === "all" || parsed.availability === "in-stock")
+            ) {
+                const migratedFilters: PersistedFilters = {
+                    ...defaultPersistedFilters,
+                    availability: parsed.availability,
+                };
+                window.localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+                    availability: migratedFilters.availability,
+                    excludedSites: migratedFilters.excludedSites,
+                }));
+                return migratedFilters;
             }
         } else {
             const legacyAvailability = window.localStorage.getItem(LEGACY_AVAILABILITY_STORAGE_KEY);
@@ -99,7 +119,7 @@ function subscribeToFilters(listener: () => void) {
 }
 
 function updatePersistedFilters(
-    updates: Partial<Pick<PersistedFilters, "availability" | "sites">>
+    updates: Partial<Pick<PersistedFilters, "availability" | "excludedSites">>
 ) {
     const currentFilters = persistedFilters ?? readPersistedFilters();
     const nextFilters = {...currentFilters, ...updates, storageError: false};
@@ -107,7 +127,7 @@ function updatePersistedFilters(
     try {
         window.localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
             availability: nextFilters.availability,
-            sites: nextFilters.sites,
+            excludedSites: nextFilters.excludedSites,
         }));
     } catch {
         nextFilters.storageError = true;
@@ -119,15 +139,15 @@ function updatePersistedFilters(
 
 function getFilterSummary(
     availability: PersistedFilters["availability"],
-    sites: string[],
+    excludedSites: string[],
     priceRange: [number, number] | null
 ) {
     const summary: string[] = [];
     if (availability === "in-stock") {
         summary.push("In stock only");
     }
-    if (sites.length > 0) {
-        summary.push(`${sites.length} site${sites.length === 1 ? "" : "s"}`);
+    if (excludedSites.length > 0) {
+        summary.push(`${excludedSites.length} site${excludedSites.length === 1 ? "" : "s"} excluded`);
     }
 
     if (priceRange) {
@@ -139,7 +159,7 @@ function getFilterSummary(
 
 export type ProductFiltersState = {
     availability: PersistedFilters["availability"];
-    selectedSites: string[];
+    excludedSites: string[];
     availableSites: string[];
     priceBounds: [number, number];
     priceRange: [number, number];
@@ -192,7 +212,7 @@ export function useProductFilters(products: Product[]): ProductFiltersState {
     const hasPriceFilter = !priceRangeDisabled &&
         (priceRange[0] > priceBounds[0] || priceRange[1] < priceBounds[1]);
     const activePriceRange = hasPriceFilter ? priceRange : null;
-    const filterSummary = getFilterSummary(preferences.availability, preferences.sites, activePriceRange);
+    const filterSummary = getFilterSummary(preferences.availability, preferences.excludedSites, activePriceRange);
 
     const matchesProduct = (product: Product) => {
         if (preferences.availability === "in-stock" && !product.availability) {
@@ -200,7 +220,7 @@ export function useProductFilters(products: Product[]): ProductFiltersState {
         }
 
         const site = getDomainFromUrl(product.url);
-        if (preferences.sites.length > 0 && !preferences.sites.includes(site)) {
+        if (preferences.excludedSites.includes(site)) {
             return false;
         }
 
@@ -216,7 +236,7 @@ export function useProductFilters(products: Product[]): ProductFiltersState {
 
     return {
         availability: preferences.availability,
-        selectedSites: preferences.sites,
+        excludedSites: preferences.excludedSites,
         availableSites,
         priceBounds,
         priceRange,
@@ -227,14 +247,14 @@ export function useProductFilters(products: Product[]): ProductFiltersState {
         matchesProduct,
         setAvailability: (availability) => updatePersistedFilters({availability}),
         toggleSite: (site) => {
-            const sites = preferences.sites.includes(site)
-                ? preferences.sites.filter((selectedSite) => selectedSite !== site)
-                : [...preferences.sites, site].sort();
-            updatePersistedFilters({sites});
+            const excludedSites = preferences.excludedSites.includes(site)
+                ? preferences.excludedSites.filter((excludedSite) => excludedSite !== site)
+                : [...preferences.excludedSites, site].sort();
+            updatePersistedFilters({excludedSites});
         },
         setPriceRange: setSelectedPriceRange,
         clearFilters: () => {
-            updatePersistedFilters({availability: "all", sites: []});
+            updatePersistedFilters({availability: "all", excludedSites: []});
             setSelectedPriceRange(null);
         },
     };
@@ -245,7 +265,9 @@ type Props = {
 };
 
 export default function ProductFilters({filters}: Props) {
-    const siteOptions = Array.from(new Set([...filters.availableSites, ...filters.selectedSites])).sort();
+    const siteOptions = Array.from(new Set([...filters.availableSites, ...filters.excludedSites])).sort();
+    const includedSites = filters.availableSites.filter((site) => !filters.excludedSites.includes(site));
+    const excludedSites = siteOptions.filter((site) => filters.excludedSites.includes(site));
 
     return (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -258,22 +280,46 @@ export default function ProductFilters({filters}: Props) {
                 </PopoverTrigger>
                 <PopoverContent
                     align="start"
-                    className="w-80 gap-4 rounded-none border border-foreground/15 bg-white p-4 text-foreground/70"
+                    className="w-96 max-w-[calc(100vw-2rem)] gap-4 rounded-none border border-foreground/15 bg-white p-4 text-foreground/70"
                 >
-                    <fieldset className="flex max-h-40 flex-col gap-2 overflow-y-auto">
+                    <fieldset className="flex flex-col gap-2">
                         <legend className="mb-1 text-sm font-semibold text-foreground/70">Site</legend>
-                        {siteOptions.length > 0 ? siteOptions.map((site) => (
-                            <label key={site} className="flex cursor-pointer items-center gap-2 text-sm">
-                                <Checkbox
-                                    checked={filters.selectedSites.includes(site)}
-                                    onCheckedChange={() => filters.toggleSite(site)}
-                                    className="data-checked:border-accent data-checked:bg-accent"
-                                />
-                                <span className="text-foreground/70">{site}</span>
-                            </label>
-                        )) : (
-                            <span className="text-sm text-foreground/50">No sites available.</span>
-                        )}
+                        <div className="grid grid-cols-2 gap-3">
+                            <fieldset className="flex min-w-0 flex-col gap-2">
+                                <legend className="mb-1 text-xs font-medium text-foreground/60">Included</legend>
+                                <div className="flex max-h-40 flex-col gap-2 overflow-y-auto">
+                                    {includedSites.length > 0 ? includedSites.map((site) => (
+                                        <label key={site} className="flex cursor-pointer items-center gap-2 text-sm">
+                                            <Checkbox
+                                                checked
+                                                onCheckedChange={() => filters.toggleSite(site)}
+                                                className="data-checked:border-accent data-checked:bg-accent"
+                                            />
+                                            <span className="break-all text-foreground/70">{site}</span>
+                                        </label>
+                                    )) : (
+                                        <span className="text-xs text-foreground/50">No sites</span>
+                                    )}
+                                </div>
+                            </fieldset>
+                            <fieldset className="flex min-w-0 flex-col gap-2">
+                                <legend className="mb-1 text-xs font-medium text-foreground/60">Excluded</legend>
+                                <div className="flex max-h-40 flex-col gap-2 overflow-y-auto">
+                                    {excludedSites.length > 0 ? excludedSites.map((site) => (
+                                        <label key={site} className="flex cursor-pointer items-center gap-2 text-sm">
+                                            <Checkbox
+                                                checked={false}
+                                                onCheckedChange={() => filters.toggleSite(site)}
+                                                className="data-checked:border-accent data-checked:bg-accent"
+                                            />
+                                            <span className="break-all text-foreground/70">{site}</span>
+                                        </label>
+                                    )) : (
+                                        <span className="text-xs text-foreground/50">None</span>
+                                    )}
+                                </div>
+                            </fieldset>
+                        </div>
                     </fieldset>
 
                     <fieldset className="flex flex-col gap-2">
