@@ -70,6 +70,12 @@ export default function ProfileMenu() {
                         See my favourites
                     </DropdownMenuItem>
                     <DropdownMenuItem
+                        render={<Link href="/notifications/preferences"/>}
+                        className="cursor-pointer rounded-none px-3 py-2"
+                    >
+                        Notification preferences
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
                         onClick={handleLogout}
                         disabled={isLoggingOut}
                         className="cursor-pointer rounded-none px-3 py-2"

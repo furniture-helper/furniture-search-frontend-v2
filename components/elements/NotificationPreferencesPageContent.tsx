@@ -7,6 +7,7 @@ import LoginLink from "@/components/ui/login-link";
 import {Label} from "@/components/ui/label";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import Spinner from "@/components/ui/spinner";
+import DigestNotificationTooltip from "@/components/elements/DigestNotificationTooltip";
 import {useAuth} from "@/hooks/useAuth";
 import {
     DIGEST_PREFERENCES,
@@ -69,9 +70,6 @@ export default function NotificationPreferencesPageContent({
     return (
         <section className="mx-auto w-full max-w-3xl flex-1 px-5 py-10 sm:py-14">
             <h1 className="font-serif text-3xl">Notification preferences</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/60">
-                Choose how often you would like to receive digest emails about your favourite products.
-            </p>
 
             {authStatus === "loading" ? (
                 <Spinner label="Checking your sign-in status" className="min-h-48"/>
@@ -109,9 +107,12 @@ export default function NotificationPreferencesPageContent({
             ) : preference ? (
                 <form onSubmit={handleSubmit} className="mt-8 max-w-md space-y-5">
                     <div className="space-y-2">
-                        <Label id="digest-preference-label" className="text-sm font-medium">
-                            Digest email frequency
-                        </Label>
+                        <div className="flex items-center gap-0">
+                            <Label id="digest-preference-label" className="text-sm font-medium">
+                                Digest email frequency
+                            </Label>
+                            <DigestNotificationTooltip/>
+                        </div>
                         <Select
                             value={currentSelection ?? preference}
                             onValueChange={(value) => {

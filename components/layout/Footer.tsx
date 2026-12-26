@@ -1,5 +1,6 @@
 import {CodeXmlIcon} from "lucide-react";
 import Link from "next/link";
+import NotificationPreferencesFooterLink from "@/components/layout/NotificationPreferencesFooterLink";
 
 export default function Footer() {
     return (
@@ -11,6 +12,7 @@ export default function Footer() {
                     <Link href="/tracked-sites" className="text-xs font-light hover:underline hover:underline-offset-4">
                         See tracked sites
                     </Link>
+                    <NotificationPreferencesFooterLink/>
                     <Link href="/sitemap.xml" className="text-xs font-light hover:underline hover:underline-offset-4">
                         Sitemap
                     </Link>

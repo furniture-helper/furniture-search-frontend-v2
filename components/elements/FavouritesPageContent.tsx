@@ -6,9 +6,17 @@ import FavouriteProductCard from "@/components/elements/FavouriteProductCard";
 import {Button} from "@/components/ui/button";
 import {useFavourites} from "@/hooks/useFavourites";
 import {useAuth} from "@/hooks/useAuth";
-import {useDigestPreference} from "@/hooks/useDigestPreference";
+import {type DigestPreference, useDigestPreference} from "@/hooks/useDigestPreference";
 import LoginLink from "@/components/ui/login-link";
 import Spinner from "@/components/ui/spinner";
+import DigestNotificationTooltip from "@/components/elements/DigestNotificationTooltip";
+
+const DIGEST_PREFERENCE_LABELS: Record<DigestPreference, string> = {
+    daily: "You'll receive a digest email every day.",
+    weekly: "You'll receive a digest email every week.",
+    monthly: "You'll receive a digest email every month.",
+    none: "Digest emails are currently turned off.",
+};
 
 export default function FavouritesPageContent({authFrontendUri}: { authFrontendUri: string }) {
     const {favourites, isReady, isLoading, error, refreshFavourites} = useFavourites();
@@ -43,6 +51,22 @@ export default function FavouritesPageContent({authFrontendUri}: { authFrontendU
                     >
                         Log in
                     </LoginLink>
+                </div>
+            )}
+
+            {authStatus === "authenticated" && digestPreference && (
+                <div
+                    className="mb-5 flex flex-wrap items-center justify-between gap-3 border border-accent/20 bg-accent/5 p-4 text-sm">
+                    <div className="flex items-center gap-0">
+                        <p className="font-medium text-accent">{DIGEST_PREFERENCE_LABELS[digestPreference]}</p>
+                        <DigestNotificationTooltip/>
+                    </div>
+                    <Link
+                        href="/notifications/preferences"
+                        className="font-medium text-accent underline underline-offset-4 hover:text-accent/80"
+                    >
+                        Manage preferences
+                    </Link>
                 </div>
             )}
 
