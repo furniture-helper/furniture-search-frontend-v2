@@ -10,7 +10,13 @@ const TITLE_OVERRIDE = "I'm feeling lucky!";
 export async function generateMetadata(): Promise<Metadata> {
     const productResult = await getServerProduct("products/random");
 
-    return getProductMetadata(productResult, TITLE_OVERRIDE);
+    return {
+        ...getProductMetadata(productResult, TITLE_OVERRIDE),
+        robots: {
+            index: false,
+            follow: false,
+        },
+    };
 }
 
 async function ProductContent() {

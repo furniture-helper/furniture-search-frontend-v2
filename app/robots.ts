@@ -19,6 +19,7 @@ export default function robots(): MetadataRoute.Robots {
                 disallow: [
                     "/product/random",
                     "/favourites",
+                    "/notifications/preferences",
                 ],
             },
         ],

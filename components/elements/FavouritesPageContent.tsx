@@ -5,10 +5,20 @@ import {StarIcon} from "lucide-react";
 import FavouriteProductCard from "@/components/elements/FavouriteProductCard";
 import {Button} from "@/components/ui/button";
 import {useFavourites} from "@/hooks/useFavourites";
+import {useAuth} from "@/hooks/useAuth";
+import {useDigestPreference} from "@/hooks/useDigestPreference";
+import LoginLink from "@/components/ui/login-link";
 import Spinner from "@/components/ui/spinner";
 
-export default function FavouritesPageContent() {
+export default function FavouritesPageContent({authFrontendUri}: { authFrontendUri: string }) {
     const {favourites, isReady, isLoading, error, refreshFavourites} = useFavourites();
+    const {status: authStatus} = useAuth();
+    const {
+        preference: digestPreference,
+        isLoading: isDigestPreferenceLoading,
+        error: digestPreferenceError,
+        refreshPreference,
+    } = useDigestPreference();
 
     return (
         <div className="mx-auto w-full max-w-6xl p-5">
@@ -19,6 +29,53 @@ export default function FavouritesPageContent() {
                     <span className="text-sm text-foreground/50">({favourites.length})</span>
                 )}
             </div>
+
+            {authStatus === "unauthenticated" && (
+                <div
+                    className="mb-5 flex flex-wrap items-center justify-between gap-4 border border-accent/20 bg-accent/5 p-4 text-sm">
+                    <p className="max-w-3xl leading-relaxed">
+                        You can enable price drop and daily/weekly/monthly digest notifications to receive updates about
+                        your favourite products. To manage your preferences, please log in.
+                    </p>
+                    <LoginLink
+                        authFrontendUri={authFrontendUri}
+                        className="h-9 rounded-none border-accent/30 bg-background text-accent hover:bg-accent/5"
+                    >
+                        Log in
+                    </LoginLink>
+                </div>
+            )}
+
+            {authStatus === "authenticated" && digestPreferenceError && (
+                <div
+                    className="mb-5 flex flex-wrap items-center justify-between gap-3 border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">
+                    <p role="alert">{digestPreferenceError}</p>
+                    <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => void refreshPreference()}
+                        disabled={isDigestPreferenceLoading}
+                        className="cursor-pointer rounded-none"
+                    >
+                        {isDigestPreferenceLoading ? "Retrying..." : "Retry"}
+                    </Button>
+                </div>
+            )}
+
+            {authStatus === "authenticated" && digestPreference === "none" && (
+                <div
+                    className="mb-5 border border-amber-500/30 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950">
+                    You are not receiving any digest emails. To receive updates about your favourite products, please
+                    enable digest emails in your{" "}
+                    <Link
+                        href="/notifications/preferences"
+                        className="font-medium underline underline-offset-4 hover:text-amber-800"
+                    >
+                        notification preferences
+                    </Link>
+                    .
+                </div>
+            )}
 
             {!isReady || (isLoading && favourites.length === 0) ? (
                 <Spinner label="Loading favourites" className="min-h-[60vh]"/>
