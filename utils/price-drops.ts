@@ -26,9 +26,12 @@ function isImageSource(value: string): boolean {
         return true;
     }
 
+    if (value.startsWith("//")) {
+        return isHttpUrl(`https:${value}`);
+    }
+
     try {
         return value.startsWith("/") &&
-            !value.startsWith("//") &&
             new URL(value, "https://local-image.invalid").origin === "https://local-image.invalid";
     } catch {
         return false;
