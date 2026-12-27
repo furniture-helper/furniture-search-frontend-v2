@@ -54,7 +54,7 @@ export default function FavouritesPageContent({authFrontendUri}: { authFrontendU
                 </div>
             )}
 
-            {authStatus === "authenticated" && digestPreference && (
+            {authStatus === "authenticated" && digestPreference && digestPreference !== "none" && (
                 <div
                     className="mb-5 flex flex-wrap items-center justify-between gap-3 border border-accent/20 bg-accent/5 p-4 text-sm">
                     <div className="flex items-center gap-0">
